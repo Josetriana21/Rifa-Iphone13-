@@ -58,7 +58,8 @@
       background-color: var(--bg-obsidian);
       color: #f1f5f9;
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      overflow-x: hidden;
+      overflow-x: clip;
+      scroll-padding-top: 76px;
       -webkit-tap-highlight-color: transparent;
       min-height: 100vh;
     }
@@ -242,10 +243,10 @@
 
 <body class="antialiased selection:bg-blue-500/30 selection:text-white">
   <!-- TOAST CONTAINER -->
-  <div id="toast-container" class="fixed top-16 sm:top-20 right-3 sm:right-5 left-3 sm:left-auto z-[90] flex flex-col items-end gap-2 pointer-events-none max-w-sm ml-auto"></div>
+  <div id="toast-container" class="fixed top-[4.5rem] left-1/2 -translate-x-1/2 z-[90] flex flex-col items-center gap-2 pointer-events-none w-[calc(100%-1.5rem)] max-w-md"></div>
 
   <!-- STICKY HEADER -->
-  <header class="sticky top-0 z-40 glass-nav">
+  <header class="fixed top-0 left-0 right-0 z-40 glass-nav">
     <div class="max-w-7xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-1.5 sm:gap-4">
       <!-- Brand / Title -->
       <a href="#inicio" id="brand-home" class="flex items-center gap-2.5 min-w-0 group focus:outline-none">
@@ -279,7 +280,7 @@
   </header>
 
   <!-- PUBLIC VIEW -->
-  <main id="public-view" class="transition-all">
+  <main id="public-view" class="pt-16 transition-all">
     <!-- HERO SECTION -->
     <section id="inicio" class="max-w-7xl mx-auto px-3.5 sm:px-6 pt-6 sm:pt-10 pb-8 sm:pb-12">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
@@ -632,7 +633,7 @@
   </main>
 
   <!-- ADMIN VIEW (Hidden until authenticated) -->
-  <section id="admin-view" class="hidden max-w-7xl mx-auto px-3.5 sm:px-6 py-6 sm:py-8 pb-20 space-y-6">
+  <section id="admin-view" class="hidden max-w-7xl mx-auto px-3.5 sm:px-6 pt-20 sm:pt-24 pb-20 space-y-6">
     <!-- Admin Header & Toolbar -->
     <div class="glass-card rounded-3xl p-4 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
       <div class="flex items-center gap-3 min-w-0">
@@ -654,11 +655,11 @@
           <i data-lucide="download" class="w-4 h-4"></i>
           <span>Respaldo JSON</span>
         </button>
-        <label class="inline-flex items-center gap-1.5 h-10 px-3.5 rounded-xl text-xs font-semibold text-blue-300 bg-blue-500/[0.12] hover:bg-blue-500/[0.22] border border-blue-500/30 transition-colors cursor-pointer">
+        <button type="button" id="admin-import-json-btn" class="inline-flex items-center gap-1.5 h-10 px-3.5 rounded-xl text-xs font-semibold text-blue-300 bg-blue-500/[0.12] hover:bg-blue-500/[0.22] border border-blue-500/30 transition-colors">
           <i data-lucide="upload" class="w-4 h-4"></i>
           <span>Importar JSON</span>
-          <input type="file" id="admin-import-json-input" accept="application/json,.json" class="hidden" />
-        </label>
+        </button>
+        <input type="file" id="admin-import-json-input" accept="application/json,.json" class="sr-only" aria-hidden="true" tabindex="-1" />
         <button type="button" id="admin-logout-btn" class="inline-flex items-center gap-1.5 h-10 px-3.5 rounded-xl text-xs font-semibold text-rose-300 bg-rose-500/[0.12] hover:bg-rose-500/[0.22] border border-rose-500/30 transition-colors">
           <i data-lucide="log-out" class="w-4 h-4"></i>
           <span>Salir</span>
@@ -1554,8 +1555,9 @@
 
         const st = styles[type] || styles.info;
         const el = document.createElement('div');
-        el.className = `pointer-events-auto w-full sm:w-auto sm:min-w-[260px] max-w-sm rounded-2xl border px-3.5 py-2.5 shadow-2xl backdrop-blur-md flex items-center gap-2.5 text-xs sm:text-sm font-medium animate-toast ${st.bg}`;
+        el.className = `pointer-events-auto cursor-pointer w-auto max-w-md rounded-2xl border px-4 py-2.5 shadow-2xl backdrop-blur-md flex items-center gap-2.5 text-xs sm:text-sm font-medium animate-toast ${st.bg}`;
         el.setAttribute('role', 'status');
+        el.addEventListener('click', () => el.remove());
         el.innerHTML = `
           <i data-lucide="${st.icon}" class="w-4 h-4 shrink-0 ${st.iconColor}"></i>
           <span class="leading-snug break-words">${escapeHtml(message)}</span>
@@ -1568,7 +1570,7 @@
           el.style.opacity = '0';
           el.style.transform = 'translateY(-6px)';
           setTimeout(() => el.remove(), 240);
-        }, 3400);
+        }, 2800);
       }
 
       function showConfirm({ title, message, confirmLabel = 'Confirmar', tone = 'danger' }) {
@@ -1580,26 +1582,30 @@
 
           const okBtn = document.getElementById('confirm-ok-btn');
           const iconWrap = document.getElementById('confirm-icon-wrap');
-          const icon = document.getElementById('confirm-icon');
 
           okBtn.textContent = confirmLabel;
           if (tone === 'amber') {
             okBtn.className = 'h-10 px-4 rounded-xl text-xs sm:text-sm font-bold text-[#090b10] bg-amber-400 hover:bg-amber-300 transition-colors';
             iconWrap.className = 'w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center shrink-0';
-            icon.className = 'w-5 h-5 text-amber-400';
+            iconWrap.innerHTML = '<i data-lucide="alert-triangle" class="w-5 h-5 text-amber-400"></i>';
           } else {
             okBtn.className = 'h-10 px-4 rounded-xl text-xs sm:text-sm font-bold text-white bg-rose-600 hover:bg-rose-500 transition-colors';
             iconWrap.className = 'w-10 h-10 rounded-xl bg-rose-500/15 border border-rose-500/30 flex items-center justify-center shrink-0';
-            icon.className = 'w-5 h-5 text-rose-400';
+            iconWrap.innerHTML = '<i data-lucide="alert-triangle" class="w-5 h-5 text-rose-400"></i>';
           }
           modal.classList.remove('hidden');
-          refreshIcons(modal);
+          document.body.style.overflow = 'hidden';
+          refreshIcons(iconWrap);
         });
       }
 
       function closeConfirm(result) {
         const modal = document.getElementById('modal-confirm');
         modal.classList.add('hidden');
+        const anyOpen = ['modal-reserve', 'modal-verify', 'modal-admin-login', 'modal-confirm'].some(
+          (mid) => !document.getElementById(mid).classList.contains('hidden')
+        );
+        if (!anyOpen) document.body.style.overflow = '';
         if (confirmResolver) {
           const fn = confirmResolver;
           confirmResolver = null;
@@ -1624,6 +1630,9 @@
         );
         if (!anyOpen) {
           document.body.style.overflow = '';
+        }
+        if (typeof window.confetti?.reset === 'function') {
+          try { window.confetti.reset(); } catch (_) {}
         }
       }
 
@@ -1690,7 +1699,7 @@
        * EXCHANGE RATE SERVICE (BCV live API + 5-minute interval)
        * ===================================================================== */
       async function fetchBcvRate(manual = false) {
-        const icon = document.getElementById('hero-refresh-icon');
+        const icon = document.querySelector('#hero-refresh-rate-btn svg, #hero-refresh-rate-btn i');
         if (icon) icon.classList.add('animate-spin');
 
         try {
@@ -1725,7 +1734,8 @@
             showToast(`No se pudo conectar con la API BCV. Usando ${formatRate(state.config.rateBs)} Bs/$.`, 'warning');
           }
         } finally {
-          if (icon) icon.classList.remove('animate-spin');
+          const curIcon = document.querySelector('#hero-refresh-rate-btn svg, #hero-refresh-rate-btn i');
+          if (curIcon) curIcon.classList.remove('animate-spin');
         }
       }
 
@@ -1865,7 +1875,7 @@
         const selCount = selectedNumbers.size;
         const filters = [
           { id: 'all', label: 'Todos', count: 100 },
-          { id: 'available', label: 'Disponibles', count: stats.available },
+          { id: 'available', label: 'Disponibles', count: Math.max(0, stats.available - selCount) },
           { id: 'selected', label: 'Seleccionados', count: selCount },
           { id: 'reserved', label: 'Reservados', count: stats.reserved },
           { id: 'paid', label: 'Pagados', count: stats.paid }
@@ -2212,6 +2222,8 @@
         const details = getPaymentMethodDetails(method);
         document.getElementById('res-payment-label').textContent = details.label;
         document.getElementById('res-payment-details').textContent = details.text;
+        const copyBtn = document.getElementById('res-copy-payment-btn');
+        if (copyBtn) copyBtn.classList.toggle('hidden', method === 'Efectivo');
       }
 
       function handleReserveSubmit(e) {
@@ -2373,6 +2385,9 @@
        * ADMIN VIEW & AUTH
        * ===================================================================== */
       function enterAdminView() {
+        if (typeof window.confetti?.reset === 'function') {
+          try { window.confetti.reset(); } catch (_) {}
+        }
         adminAuthenticated = true;
         document.getElementById('public-view').classList.add('hidden');
         document.getElementById('admin-view').classList.remove('hidden');
@@ -2946,6 +2961,7 @@
           if (!state.tickets[num]) {
             selectedNumbers.add(num);
             closeModal('modal-verify');
+            if (adminAuthenticated) exitAdminView();
             renderBoardFilters();
             renderNumbersGrid();
             renderFloatingBar();
@@ -2956,12 +2972,12 @@
 
         // Admin Login
         document.getElementById('toggle-pin-vis').addEventListener('click', () => {
+          const btn = document.getElementById('toggle-pin-vis');
           const inp = document.getElementById('admin-pin-input');
-          const icon = document.getElementById('toggle-pin-icon');
           const isPwd = inp.type === 'password';
           inp.type = isPwd ? 'text' : 'password';
-          icon.setAttribute('data-lucide', isPwd ? 'eye-off' : 'eye');
-          refreshIcons(document.getElementById('toggle-pin-vis'));
+          btn.innerHTML = `<i data-lucide="${isPwd ? 'eye-off' : 'eye'}" class="w-4 h-4"></i>`;
+          refreshIcons(btn);
         });
 
         document.getElementById('admin-login-form').addEventListener('submit', (e) => {
@@ -2982,6 +2998,9 @@
         // Admin Toolbar
         document.getElementById('admin-export-csv-btn').addEventListener('click', exportCsv);
         document.getElementById('admin-export-json-btn').addEventListener('click', exportJson);
+        document.getElementById('admin-import-json-btn').addEventListener('click', () => {
+          document.getElementById('admin-import-json-input').click();
+        });
         document.getElementById('admin-import-json-input').addEventListener('change', (e) => {
           const file = e.target.files?.[0];
           if (file) importJsonFile(file);
