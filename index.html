@@ -1,0 +1,3196 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Rifa iPhone 13 • Sorteo Online Venezuela</title>
+  <meta name="description" content="Participa en la Rifa iPhone 13 en Venezuela. Elige tus números del 00 al 99, consulta la tasa BCV en vivo, reserva al instante y verifica tus boletos." />
+  <meta name="theme-color" content="#07090e" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f172a'/%3E%3Crect x='18' y='10' width='28' height='44' rx='6' fill='none' stroke='%233b82f6' stroke-width='4'/%3E%3Ccircle cx='32' cy='46' r='2.5' fill='%23f59e0b'/%3E%3C/svg%3E" />
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS 3.4.17 -->
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#07090e',
+            primary: '#3b82f6',
+            gold: '#f59e0b',
+          },
+          screens: {
+            xs: '400px',
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Lucide Icons 0.460.0 -->
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+
+  <!-- Canvas Confetti 1.9.3 -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+  <style>
+    :root {
+      --bg-obsidian: #07090e;
+      --glass-bg: rgba(15, 20, 32, 0.78);
+      --glass-bg-strong: rgba(12, 16, 26, 0.90);
+      --glass-border: rgba(255, 255, 255, 0.09);
+      --glass-border-hover: rgba(255, 255, 255, 0.18);
+      --blue: #3b82f6;
+      --gold: #f59e0b;
+      --emerald: #10b981;
+      --orange: #f97316;
+    }
+
+    html, body {
+      background-color: var(--bg-obsidian);
+      color: #f1f5f9;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+      min-height: 100vh;
+    }
+
+    body {
+      background-image:
+        radial-gradient(ellipse 65% 50% at 15% -5%, rgba(59, 130, 246, 0.16), transparent 60%),
+        radial-gradient(ellipse 55% 45% at 88% 8%, rgba(245, 158, 11, 0.13), transparent 58%),
+        radial-gradient(ellipse 60% 50% at 50% 95%, rgba(16, 185, 129, 0.10), transparent 62%);
+      background-attachment: fixed;
+    }
+
+    .glass-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 12px 36px -12px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    }
+
+    .glass-card-strong {
+      background: var(--glass-bg-strong);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      box-shadow: 0 24px 64px -16px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+
+    .glass-nav {
+      background: rgba(7, 9, 14, 0.80);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    /* Ticket tile states */
+    .ticket-btn {
+      transition: transform 0.14s ease, border-color 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease, opacity 0.16s ease;
+      font-variant-numeric: tabular-nums;
+      user-select: none;
+    }
+
+    .ticket-available {
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      color: #e2e8f0;
+    }
+    .ticket-available:hover {
+      background: rgba(59, 130, 246, 0.16);
+      border-color: rgba(59, 130, 246, 0.58);
+      color: #ffffff;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px -6px rgba(59, 130, 246, 0.45);
+    }
+    .ticket-available:active {
+      transform: scale(0.95);
+    }
+
+    .ticket-selected {
+      background: linear-gradient(145deg, rgba(245, 158, 11, 0.96), rgba(217, 119, 6, 0.96));
+      border: 1px solid rgba(253, 224, 71, 0.78);
+      color: #090b10;
+      font-weight: 800;
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 8px 22px -6px rgba(245, 158, 11, 0.62);
+    }
+    .ticket-selected:active {
+      transform: scale(0.96);
+    }
+
+    .ticket-reserved {
+      background: rgba(249, 115, 22, 0.11);
+      border: 1.5px dashed rgba(251, 146, 60, 0.72);
+      color: #fdba74;
+    }
+    .ticket-reserved:hover {
+      background: rgba(249, 115, 22, 0.18);
+      border-color: rgba(251, 146, 60, 0.95);
+    }
+
+    .ticket-paid {
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.52);
+      color: #6ee7b7;
+    }
+    .ticket-paid:hover {
+      background: rgba(16, 185, 129, 0.22);
+      border-color: rgba(52, 211, 153, 0.85);
+    }
+
+    .ticket-highlight {
+      outline: 2px solid #3b82f6;
+      outline-offset: 2px;
+      animation: highlightPulse 1.1s ease-in-out infinite;
+    }
+
+    @keyframes highlightPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.55); }
+      50% { box-shadow: 0 0 0 6px rgba(59, 130, 246, 0); }
+    }
+
+    @keyframes modalIn {
+      from { opacity: 0; transform: translateY(14px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .animate-modal {
+      animation: modalIn 0.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes barUp {
+      from { opacity: 0; transform: translate(-50%, 16px); }
+      to { opacity: 1; transform: translate(-50%, 0); }
+    }
+    .animate-bar-up {
+      animation: barUp 0.22s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(-10px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .animate-toast {
+      animation: toastIn 0.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes prizeFloat {
+      0%, 100% { transform: scale(1.04) translateY(0px); }
+      50% { transform: scale(1.04) translateY(-4px); }
+    }
+    .prize-float {
+      animation: prizeFloat 5.5s ease-in-out infinite;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Subtle custom scrollbars */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.02);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.24);
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(148, 163, 184, 0.42);
+    }
+
+    /* Roulette display glow */
+    .roulette-frame {
+      background:
+        radial-gradient(circle at 50% 50%, rgba(245, 158, 11, 0.14), rgba(15, 20, 32, 0.92) 70%);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      box-shadow: 0 0 40px -12px rgba(245, 158, 11, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    /* Chips horizontal scroll without ugly bar */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .prize-float, .ticket-highlight {
+        animation: none !important;
+      }
+      html {
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+
+<body class="antialiased selection:bg-blue-500/30 selection:text-white">
+  <!-- TOAST CONTAINER -->
+  <div id="toast-container" class="fixed top-16 sm:top-20 right-3 sm:right-5 left-3 sm:left-auto z-[90] flex flex-col items-end gap-2 pointer-events-none max-w-sm ml-auto"></div>
+
+  <!-- STICKY HEADER -->
+  <header class="sticky top-0 z-40 glass-nav">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-1.5 sm:gap-4">
+      <!-- Brand / Title -->
+      <a href="#inicio" id="brand-home" class="flex items-center gap-2.5 min-w-0 group focus:outline-none">
+        <div class="w-9 h-9 sm:w-10 sm:h-10 shrink-0 rounded-xl bg-gradient-to-br from-blue-500/25 via-blue-600/20 to-amber-500/20 border border-white/10 flex items-center justify-center shadow-lg shadow-blue-950/40 group-hover:border-blue-400/40 transition-colors">
+          <i data-lucide="smartphone" class="w-4 h-4 sm:w-5 sm:h-5 text-blue-400"></i>
+        </div>
+        <div class="min-w-0 leading-tight">
+          <div id="header-title" class="text-sm sm:text-base font-bold text-white truncate">Rifa iPhone 13</div>
+          <div class="hidden sm:block text-[11px] font-medium text-slate-400 truncate">Sorteo online transparente • Venezuela</div>
+        </div>
+      </a>
+
+      <!-- Nav Actions -->
+      <nav aria-label="Navegación principal" class="flex items-center gap-1 sm:gap-2 shrink-0">
+        <button type="button" id="nav-tickets-btn" class="inline-flex items-center gap-1 px-2 sm:px-3.5 h-9 sm:h-10 rounded-xl text-xs sm:text-sm font-semibold text-slate-200 bg-white/[0.05] hover:bg-white/[0.10] border border-white/10 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500">
+          <i data-lucide="ticket" class="w-4 h-4 text-amber-400 shrink-0"></i>
+          <span>Boletos</span>
+        </button>
+
+        <button type="button" id="nav-verify-btn" aria-label="Verificar mis boletos" class="inline-flex items-center gap-1 px-2 sm:px-3.5 h-9 sm:h-10 rounded-xl text-xs sm:text-sm font-semibold text-slate-200 bg-white/[0.05] hover:bg-white/[0.10] border border-white/10 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500">
+          <i data-lucide="search" class="w-4 h-4 text-blue-400 shrink-0"></i>
+          <span class="hidden sm:inline">Verificar</span>
+        </button>
+
+        <button type="button" id="nav-admin-btn" class="inline-flex items-center gap-1 px-2.5 sm:px-3.5 h-9 sm:h-10 rounded-xl text-xs sm:text-sm font-semibold text-white bg-blue-600/90 hover:bg-blue-500 border border-blue-400/30 shadow-lg shadow-blue-950/50 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400">
+          <i data-lucide="shield" class="w-4 h-4 shrink-0"></i>
+          <span>Admin</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- PUBLIC VIEW -->
+  <main id="public-view" class="transition-all">
+    <!-- HERO SECTION -->
+    <section id="inicio" class="max-w-7xl mx-auto px-3.5 sm:px-6 pt-6 sm:pt-10 pb-8 sm:pb-12">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
+        <!-- Left Copy + Stats -->
+        <div class="lg:col-span-7 flex flex-col gap-5 sm:gap-6 min-w-0">
+          <!-- Availability Badge -->
+          <div>
+            <span id="hero-status-badge" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold tracking-wide bg-emerald-500/[0.12] text-emerald-300 border border-emerald-500/30">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              <span>¡Sorteo activo!</span>
+            </span>
+          </div>
+
+          <!-- Title & Description -->
+          <div class="space-y-3">
+            <h1 id="hero-headline" class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-[1.08]">
+              Llévate un iPhone 13 totalmente nuevo
+            </h1>
+            <p id="hero-description" class="text-sm sm:text-base text-slate-300/90 leading-relaxed max-w-2xl">
+              Elige tus números de la suerte del 00 al 99, paga de forma rápida en bolívares a tasa BCV o en divisas y recibe confirmación directa por WhatsApp.
+            </p>
+          </div>
+
+          <!-- 3 Summary Cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <!-- Price + BCV Live -->
+            <div class="glass-card rounded-2xl p-4 flex flex-col justify-between gap-2 min-w-0">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Valor del boleto</span>
+                <button type="button" id="hero-refresh-rate-btn" title="Actualizar tasa BCV" aria-label="Actualizar tasa BCV" class="p-1 rounded-lg text-slate-400 hover:text-amber-300 hover:bg-white/[0.06] transition-colors">
+                  <i data-lucide="refresh-cw" id="hero-refresh-icon" class="w-3.5 h-3.5"></i>
+                </button>
+              </div>
+              <div>
+                <div class="flex items-baseline gap-2 flex-wrap">
+                  <span id="hero-price-usd" class="text-2xl sm:text-3xl font-extrabold text-amber-400 tabular-nums">$5</span>
+                  <span class="text-xs font-medium text-slate-400">USD</span>
+                </div>
+                <div id="hero-price-bs" class="text-xs font-semibold text-slate-200 tabular-nums mt-0.5">4.744,85 Bs</div>
+              </div>
+              <div class="flex items-center gap-1.5 pt-1.5 border-t border-white/[0.07]">
+                <span id="bcv-status-dot" class="w-2 h-2 rounded-full bg-amber-400 shrink-0 animate-pulse"></span>
+                <span id="hero-bcv-label" class="text-[11px] text-slate-300 tabular-nums truncate">BCV: 948,97 Bs/$</span>
+              </div>
+            </div>
+
+            <!-- Total numbers -->
+            <div class="glass-card rounded-2xl p-4 flex flex-col justify-between gap-2 min-w-0">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Total números</span>
+                <i data-lucide="hash" class="w-3.5 h-3.5 text-blue-400 shrink-0"></i>
+              </div>
+              <div>
+                <div class="flex items-baseline gap-1.5">
+                  <span class="text-2xl sm:text-3xl font-extrabold text-white tabular-nums">100</span>
+                  <span class="text-xs font-medium text-slate-400">(00 - 99)</span>
+                </div>
+                <div id="hero-available-text" class="text-xs font-semibold text-emerald-400 tabular-nums mt-0.5">0 disponibles</div>
+              </div>
+              <div class="pt-1.5 border-t border-white/[0.07] text-[11px] text-slate-400">
+                2 oportunidades por dígito
+              </div>
+            </div>
+
+            <!-- Countdown -->
+            <div class="glass-card rounded-2xl p-4 flex flex-col justify-between gap-2 min-w-0">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Cierre / Sorteo</span>
+                <i data-lucide="clock" class="w-3.5 h-3.5 text-emerald-400 shrink-0"></i>
+              </div>
+              <div id="countdown-grid" class="grid grid-cols-4 gap-1 text-center tabular-nums">
+                <div class="bg-white/[0.04] rounded-lg py-1 px-0.5 border border-white/[0.06]">
+                  <div id="cd-days" class="text-sm sm:text-base font-extrabold text-white leading-none">00</div>
+                  <div class="text-[9px] text-slate-400 mt-0.5">d</div>
+                </div>
+                <div class="bg-white/[0.04] rounded-lg py-1 px-0.5 border border-white/[0.06]">
+                  <div id="cd-hours" class="text-sm sm:text-base font-extrabold text-white leading-none">00</div>
+                  <div class="text-[9px] text-slate-400 mt-0.5">h</div>
+                </div>
+                <div class="bg-white/[0.04] rounded-lg py-1 px-0.5 border border-white/[0.06]">
+                  <div id="cd-mins" class="text-sm sm:text-base font-extrabold text-white leading-none">00</div>
+                  <div class="text-[9px] text-slate-400 mt-0.5">m</div>
+                </div>
+                <div class="bg-white/[0.04] rounded-lg py-1 px-0.5 border border-white/[0.06]">
+                  <div id="cd-secs" class="text-sm sm:text-base font-extrabold text-amber-400 leading-none">00</div>
+                  <div class="text-[9px] text-slate-400 mt-0.5">s</div>
+                </div>
+              </div>
+              <div id="hero-draw-date" class="pt-1.5 border-t border-white/[0.07] text-[11px] text-slate-300 truncate">
+                Cargando fecha...
+              </div>
+            </div>
+          </div>
+
+          <!-- Stacked Progress Bar -->
+          <div class="glass-card rounded-2xl p-4 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+              <span class="font-semibold text-slate-200">Progreso del tablero</span>
+              <span id="progress-pct-label" class="font-bold text-amber-400 tabular-nums">0% ocupado</span>
+            </div>
+            <div class="h-3 w-full rounded-full bg-white/[0.07] overflow-hidden flex border border-white/[0.05]">
+              <div id="bar-paid" class="h-full bg-emerald-500 transition-all duration-500" style="width: 0%"></div>
+              <div id="bar-reserved" class="h-full bg-orange-400 transition-all duration-500" style="width: 0%"></div>
+            </div>
+            <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[11px] sm:text-xs text-slate-300 tabular-nums">
+              <span class="inline-flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                <span id="stat-paid-label">Pagados: 0</span>
+              </span>
+              <span class="inline-flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-orange-400"></span>
+                <span id="stat-reserved-label">Reservados: 0</span>
+              </span>
+              <span class="inline-flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-slate-600 border border-white/20"></span>
+                <span id="stat-available-label">Disponibles: 100</span>
+              </span>
+            </div>
+          </div>
+
+          <!-- CTA Buttons -->
+          <div class="flex flex-col xs:flex-row gap-3 pt-1">
+            <button type="button" id="hero-pick-btn" class="inline-flex items-center justify-center gap-2 px-6 h-12 rounded-2xl text-sm sm:text-base font-bold text-white bg-gradient-to-r from-blue-600 to-blue-500 hover:from-blue-500 hover:to-blue-400 shadow-lg shadow-blue-900/40 border border-blue-400/30 transition-all active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400">
+              <i data-lucide="arrow-down" class="w-4 h-4"></i>
+              <span>Elegir mis números</span>
+            </button>
+            <button type="button" id="hero-random-btn" class="inline-flex items-center justify-center gap-2 px-6 h-12 rounded-2xl text-sm sm:text-base font-semibold text-amber-300 bg-amber-500/[0.12] hover:bg-amber-500/20 border border-amber-500/35 transition-all active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400">
+              <i data-lucide="shuffle" class="w-4 h-4"></i>
+              <span>Número al azar</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Prize Visual Card -->
+        <div class="lg:col-span-5 min-w-0">
+          <div class="glass-card rounded-3xl p-4 sm:p-5 relative overflow-hidden">
+            <!-- Soft inner corner glow -->
+            <div class="pointer-events-none absolute -top-24 -right-24 w-56 h-56 rounded-full bg-blue-500/15 blur-3xl"></div>
+            <div class="pointer-events-none absolute -bottom-24 -left-24 w-56 h-56 rounded-full bg-amber-500/10 blur-3xl"></div>
+
+            <div class="relative z-10 space-y-4">
+            <!-- Prize Image Box -->
+            <div class="relative rounded-2xl overflow-hidden bg-[#07090e] border border-white/[0.08] aspect-[4/3]">
+              <img
+                id="hero-prize-img"
+                src=""
+                alt="Premio principal"
+                class="w-full h-full object-cover scale-[1.04] prize-float"
+                loading="eager"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-[#07090e]/90 via-transparent to-transparent pointer-events-none"></div>
+
+              <!-- Corner badge -->
+              <span id="hero-prize-badge" class="absolute top-3 right-3 px-3 py-1 rounded-full text-[11px] font-bold bg-emerald-500/90 text-[#04120c] shadow-lg backdrop-blur-sm">
+                100% Nuevo
+              </span>
+
+              <!-- Bottom prize title -->
+              <div class="absolute bottom-3 left-3.5 right-3.5 flex items-end justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="text-[11px] uppercase tracking-wider font-semibold text-amber-400">Premio principal</div>
+                  <div id="hero-prize-name" class="text-lg sm:text-xl font-extrabold text-white truncate">iPhone 13 • 128 GB</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 4 Quick Spec Cards -->
+            <div id="hero-specs-grid" class="grid grid-cols-2 gap-2.5"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NUMBER BOARD SECTION -->
+    <section id="tablero" class="max-w-7xl mx-auto px-3.5 sm:px-6 py-8 sm:py-12 scroll-mt-20">
+      <div class="glass-card rounded-3xl p-4 sm:p-6 lg:p-8 space-y-5 sm:space-y-6">
+        <!-- Board Header -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div class="space-y-1">
+            <h2 class="text-xl sm:text-2xl font-extrabold text-white tracking-tight flex items-center gap-2.5">
+              <i data-lucide="ticket" class="w-5 h-5 sm:w-6 sm:h-6 text-amber-400 shrink-0"></i>
+              <span>Tablero de Números (00 al 99)</span>
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-400">Toca los números disponibles que quieras apartar. Puedes elegir varios a la vez.</p>
+          </div>
+          <div class="text-xs text-slate-300 bg-white/[0.04] border border-white/[0.08] px-3 py-2 rounded-xl self-start md:self-auto tabular-nums">
+            <span class="text-slate-400">Seleccionados:</span>
+            <strong id="board-selected-count" class="text-amber-400 ml-1">0</strong>
+          </div>
+        </div>
+
+        <!-- Controls Row -->
+        <div class="flex flex-col lg:flex-row lg:items-center gap-3">
+          <!-- Numeric Search -->
+          <div class="relative flex-1 max-w-md">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <input
+              id="board-search-input"
+              type="text"
+              inputmode="numeric"
+              maxlength="2"
+              placeholder="Buscar número (ej. 07, 42, 99)..."
+              aria-label="Buscar número del 00 al 99"
+              class="w-full h-11 pl-10 pr-10 rounded-xl bg-[#07090e]/70 border border-white/[0.12] text-sm font-medium text-white placeholder:text-slate-500 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/25 tabular-nums transition-all"
+            />
+            <button
+              type="button"
+              id="board-search-clear"
+              aria-label="Limpiar búsqueda"
+              class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 transition-colors"
+            >
+              <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+          </div>
+
+          <!-- Quick Random Buttons -->
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" id="btn-rand-1" class="inline-flex items-center gap-1.5 h-11 px-4 rounded-xl text-xs sm:text-sm font-semibold text-white bg-blue-600/85 hover:bg-blue-500 border border-blue-400/30 transition-all active:scale-[0.97]">
+              <i data-lucide="shuffle" class="w-4 h-4"></i>
+              <span>+1 al azar</span>
+            </button>
+            <button type="button" id="btn-rand-3" class="inline-flex items-center gap-1.5 h-11 px-4 rounded-xl text-xs sm:text-sm font-semibold text-amber-300 bg-amber-500/[0.12] hover:bg-amber-500/20 border border-amber-500/35 transition-all active:scale-[0.97]">
+              <i data-lucide="dices" class="w-4 h-4"></i>
+              <span>+3 al azar</span>
+            </button>
+            <button type="button" id="btn-board-clear-sel" class="hidden inline-flex items-center gap-1.5 h-11 px-4 rounded-xl text-xs sm:text-sm font-semibold text-rose-300 bg-rose-500/[0.12] hover:bg-rose-500/[0.22] border border-rose-500/30 transition-all active:scale-[0.97]">
+              <i data-lucide="x" class="w-4 h-4"></i>
+              <span>Limpiar</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- INSTANT SEARCH FEEDBACK CARD (critical for mobile) -->
+        <div id="instant-search-card" class="hidden"></div>
+
+        <!-- Filter Pills + Legend -->
+        <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-3 pt-1">
+          <div id="board-filters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" role="tablist" aria-label="Filtrar boletos">
+            <!-- Generated by JS -->
+          </div>
+
+          <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[11px] text-slate-400">
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-3.5 h-3.5 rounded bg-white/[0.04] border border-white/15"></span>
+              Disponible
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-3.5 h-3.5 rounded bg-amber-500 border border-amber-300"></span>
+              Seleccionado
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-3.5 h-3.5 rounded bg-orange-500/15 border border-dashed border-orange-400/80"></span>
+              Reservado
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-3.5 h-3.5 rounded bg-emerald-500/20 border border-emerald-400/60"></span>
+              Pagado
+            </span>
+          </div>
+        </div>
+
+        <!-- 5 col mobile / 10 col desktop Grid -->
+        <div id="numbers-grid" class="grid grid-cols-5 sm:grid-cols-8 md:grid-cols-10 gap-2 sm:gap-2.5">
+          <!-- Rendered by JS -->
+        </div>
+
+        <!-- Empty filter state -->
+        <div id="numbers-empty-state" class="hidden py-12 text-center space-y-2">
+          <div class="w-12 h-12 mx-auto rounded-2xl bg-white/[0.05] border border-white/10 flex items-center justify-center">
+            <i data-lucide="search" class="w-5 h-5 text-slate-400"></i>
+          </div>
+          <p class="text-sm font-semibold text-slate-300">No hay números en esta categoría</p>
+          <p class="text-xs text-slate-500">Prueba cambiando el filtro a "Todos".</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS + PAYMENT METHODS -->
+    <section class="max-w-7xl mx-auto px-3.5 sm:px-6 pb-16 sm:pb-24 space-y-8">
+      <!-- How to participate -->
+      <div class="space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-white tracking-tight">¿Cómo participar?</h2>
+            <p class="text-xs sm:text-sm text-slate-400 mt-0.5">En solo 4 pasos tienes tus números asegurados.</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+          <div class="glass-card rounded-2xl p-5 space-y-2.5">
+            <div class="w-9 h-9 rounded-xl bg-blue-500/15 border border-blue-500/30 text-blue-400 flex items-center justify-center font-extrabold text-sm">1</div>
+            <h3 class="text-sm font-bold text-white">Elige tus números</h3>
+            <p class="text-xs text-slate-400 leading-relaxed">Selecciona uno o varios boletos disponibles del 00 al 99 o usa el botón de selección al azar.</p>
+          </div>
+
+          <div class="glass-card rounded-2xl p-5 space-y-2.5">
+            <div class="w-9 h-9 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-400 flex items-center justify-center font-extrabold text-sm">2</div>
+            <h3 class="text-sm font-bold text-white">Realiza tu pago</h3>
+            <p class="text-xs text-slate-400 leading-relaxed">Cancela el equivalente en bolívares a tasa BCV por Pago Móvil o en divisas vía Zelle, Binance o Efectivo.</p>
+          </div>
+
+          <div class="glass-card rounded-2xl p-5 space-y-2.5">
+            <div class="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 flex items-center justify-center font-extrabold text-sm">3</div>
+            <h3 class="text-sm font-bold text-white">Envía tu comprobante</h3>
+            <p class="text-xs text-slate-400 leading-relaxed">Al confirmar tu reserva se abrirá WhatsApp con tu mensaje listo para enviarnos el soporte de pago.</p>
+          </div>
+
+          <div class="glass-card rounded-2xl p-5 space-y-2.5">
+            <div class="w-9 h-9 rounded-xl bg-sky-500/15 border border-sky-500/30 text-sky-400 flex items-center justify-center font-extrabold text-sm">4</div>
+            <h3 class="text-sm font-bold text-white">Verifica y gana</h3>
+            <p class="text-xs text-slate-400 leading-relaxed">Consulta el estado de tus boletos cuando quieras usando la lupa "Verificar" en la barra superior.</p>
+          </div>
+        </div>
+
+        <!-- Editable Rule Note -->
+        <div class="glass-card rounded-2xl p-4 sm:p-5 flex items-start gap-3 border-amber-500/20">
+          <div class="w-8 h-8 rounded-xl bg-amber-500/[0.12] border border-amber-500/30 flex items-center justify-center shrink-0 mt-0.5">
+            <i data-lucide="info" class="w-4 h-4 text-amber-400"></i>
+          </div>
+          <div class="min-w-0">
+            <div class="text-xs font-bold uppercase tracking-wider text-amber-400 mb-0.5">Reglas y condiciones del sorteo</div>
+            <p id="public-raffle-note" class="text-xs sm:text-sm text-slate-300 leading-relaxed"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Accepted Payment Methods -->
+      <div class="space-y-4">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-white tracking-tight">Métodos de Pago Aceptados</h2>
+            <p class="text-xs sm:text-sm text-slate-400 mt-0.5">Copia los datos directamente con un toque.</p>
+          </div>
+        </div>
+
+        <div id="public-payment-cards" class="grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-4">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-white/[0.07] py-6 px-4 text-center text-xs text-slate-500">
+      <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+        <span id="footer-brand">Rifa iPhone 13 • Venezuela</span>
+        <span>Los datos públicos protegen tu privacidad mostrando solo nombres abreviados.</span>
+      </div>
+    </footer>
+  </main>
+
+  <!-- ADMIN VIEW (Hidden until authenticated) -->
+  <section id="admin-view" class="hidden max-w-7xl mx-auto px-3.5 sm:px-6 py-6 sm:py-8 pb-20 space-y-6">
+    <!-- Admin Header & Toolbar -->
+    <div class="glass-card rounded-3xl p-4 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-11 h-11 rounded-2xl bg-blue-500/15 border border-blue-500/30 flex items-center justify-center shrink-0">
+          <i data-lucide="shield-check" class="w-5 h-5 text-blue-400"></i>
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-lg sm:text-2xl font-extrabold text-white tracking-tight truncate">Panel de Administración</h1>
+          <p class="text-xs text-slate-400 truncate">Control de boletos, sorteo en vivo y personalización completa.</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <button type="button" id="admin-export-csv-btn" class="inline-flex items-center gap-1.5 h-10 px-3.5 rounded-xl text-xs font-semibold text-emerald-300 bg-emerald-500/[0.12] hover:bg-emerald-500/20 border border-emerald-500/30 transition-colors">
+          <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
+          <span>Exportar CSV</span>
+        </button>
+        <button type="button" id="admin-export-json-btn" class="inline-flex items-center gap-1.5 h-10 px-3.5 rounded-xl text-xs font-semibold text-slate-200 bg-white/[0.06] hover:bg-white/[0.11] border border-white/[0.12] transition-colors">
+          <i data-lucide="download" class="w-4 h-4"></i>
+          <span>Respaldo JSON</span>
+        </button>
+        <label class="inline-flex items-center gap-1.5 h-10 px-3.5 rounded-xl text-xs font-semibold text-blue-300 bg-blue-500/[0.12] hover:bg-blue-500/[0.22] border border-blue-500/30 transition-colors cursor-pointer">
+          <i data-lucide="upload" class="w-4 h-4"></i>
+          <span>Importar JSON</span>
+          <input type="file" id="admin-import-json-input" accept="application/json,.json" class="hidden" />
+        </label>
+        <button type="button" id="admin-logout-btn" class="inline-flex items-center gap-1.5 h-10 px-3.5 rounded-xl text-xs font-semibold text-rose-300 bg-rose-500/[0.12] hover:bg-rose-500/[0.22] border border-rose-500/30 transition-colors">
+          <i data-lucide="log-out" class="w-4 h-4"></i>
+          <span>Salir</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 4 Live KPIs -->
+    <div class="grid grid-cols-1 xs:grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-4">
+      <div class="glass-card rounded-2xl p-4 sm:p-5 space-y-1.5">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-semibold text-slate-400">Recaudado (Pagado)</span>
+          <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
+        </div>
+        <div id="kpi-paid-usd" class="text-2xl font-extrabold text-emerald-400 tabular-nums">$0</div>
+        <div id="kpi-paid-bs" class="text-xs text-slate-300 tabular-nums">0,00 Bs</div>
+      </div>
+
+      <div class="glass-card rounded-2xl p-4 sm:p-5 space-y-1.5">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-semibold text-slate-400">Por Cobrar (Reservado)</span>
+          <i data-lucide="clock" class="w-4 h-4 text-orange-400"></i>
+        </div>
+        <div id="kpi-reserved-usd" class="text-2xl font-extrabold text-orange-300 tabular-nums">$0</div>
+        <div id="kpi-reserved-bs" class="text-xs text-slate-300 tabular-nums">0,00 Bs</div>
+      </div>
+
+      <div class="glass-card rounded-2xl p-4 sm:p-5 space-y-1.5">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-semibold text-slate-400">Boletos Pagados</span>
+          <i data-lucide="ticket" class="w-4 h-4 text-blue-400"></i>
+        </div>
+        <div id="kpi-paid-count" class="text-2xl font-extrabold text-white tabular-nums">0 / 100</div>
+        <div id="kpi-reserved-sub" class="text-xs text-orange-300 tabular-nums">0 reservados</div>
+      </div>
+
+      <div class="glass-card rounded-2xl p-4 sm:p-5 space-y-1.5">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-semibold text-slate-400">Disponibles</span>
+          <i data-lucide="trending-up" class="w-4 h-4 text-amber-400"></i>
+        </div>
+        <div id="kpi-available-count" class="text-2xl font-extrabold text-amber-400 tabular-nums">100</div>
+        <div id="kpi-goal-usd" class="text-xs text-slate-300 tabular-nums">Meta: $500</div>
+      </div>
+    </div>
+
+    <!-- Admin Sub-tabs -->
+    <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" role="tablist" aria-label="Secciones de administración">
+      <button type="button" data-admin-tab="tickets" class="admin-tab-btn inline-flex items-center gap-2 h-11 px-4 rounded-xl text-sm font-semibold whitespace-nowrap transition-all">
+        <i data-lucide="ticket" class="w-4 h-4"></i>
+        <span>Boletos y Pagos</span>
+      </button>
+      <button type="button" data-admin-tab="roulette" class="admin-tab-btn inline-flex items-center gap-2 h-11 px-4 rounded-xl text-sm font-semibold whitespace-nowrap transition-all">
+        <i data-lucide="trophy" class="w-4 h-4"></i>
+        <span>Sorteo en Vivo</span>
+      </button>
+      <button type="button" data-admin-tab="settings" class="admin-tab-btn inline-flex items-center gap-2 h-11 px-4 rounded-xl text-sm font-semibold whitespace-nowrap transition-all">
+        <i data-lucide="settings" class="w-4 h-4"></i>
+        <span>Configuración</span>
+      </button>
+    </div>
+
+    <!-- SUB-TAB 1: TICKETS & PAYMENTS -->
+    <div id="admin-panel-tickets" class="glass-card rounded-3xl p-4 sm:p-6 space-y-4">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <div class="flex flex-col sm:flex-row gap-2.5 flex-1">
+          <div class="relative flex-1 max-w-md">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <input
+              id="admin-search-input"
+              type="text"
+              placeholder="Buscar por número, nombre, teléfono o ref..."
+              class="w-full h-11 pl-10 pr-4 rounded-xl bg-[#07090e]/70 border border-white/[0.12] text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/25"
+            />
+          </div>
+          <select id="admin-status-filter" class="h-11 px-3.5 rounded-xl bg-[#07090e]/70 border border-white/[0.12] text-sm text-slate-200 focus:outline-none focus:border-blue-500">
+            <option value="all">Todos los ocupados</option>
+            <option value="reserved">Solo reservados</option>
+            <option value="paid">Solo pagados</option>
+          </select>
+        </div>
+
+        <button type="button" id="admin-clear-board-btn" class="inline-flex items-center justify-center gap-2 h-11 px-4 rounded-xl text-xs sm:text-sm font-semibold text-rose-300 bg-rose-500/[0.12] hover:bg-rose-500/[0.22] border border-rose-500/30 transition-colors shrink-0">
+          <i data-lucide="trash-2" class="w-4 h-4"></i>
+          <span>Vaciar tablero</span>
+        </button>
+      </div>
+
+      <!-- Table -->
+      <div class="overflow-x-auto rounded-2xl border border-white/[0.08]">
+        <table class="w-full text-left text-sm min-w-[760px]">
+          <thead class="bg-white/[0.04] text-[11px] uppercase tracking-wider text-slate-400 border-b border-white/[0.08]">
+            <tr>
+              <th class="px-4 py-3 font-semibold">N°</th>
+              <th class="px-4 py-3 font-semibold">Comprador</th>
+              <th class="px-4 py-3 font-semibold">Teléfono</th>
+              <th class="px-4 py-3 font-semibold">Método / Ref</th>
+              <th class="px-4 py-3 font-semibold">Fecha</th>
+              <th class="px-4 py-3 font-semibold">Estado</th>
+              <th class="px-4 py-3 font-semibold text-right">Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="admin-tickets-tbody" class="divide-y divide-white/[0.06]">
+            <!-- Rendered by JS -->
+          </tbody>
+        </table>
+      </div>
+
+      <div id="admin-tickets-empty" class="hidden py-12 text-center space-y-2">
+        <div class="w-12 h-12 mx-auto rounded-2xl bg-white/[0.05] border border-white/10 flex items-center justify-center">
+          <i data-lucide="ticket" class="w-5 h-5 text-slate-400"></i>
+        </div>
+        <p class="text-sm font-semibold text-slate-300">No hay boletos que coincidan</p>
+        <p class="text-xs text-slate-500">Prueba ajustando el filtro o la búsqueda.</p>
+      </div>
+    </div>
+
+    <!-- SUB-TAB 2: LIVE ROULETTE -->
+    <div id="admin-panel-roulette" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-5">
+      <div class="lg:col-span-7 glass-card rounded-3xl p-5 sm:p-8 flex flex-col items-center text-center gap-6">
+        <div class="space-y-1.5">
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white tracking-tight">Ruleta de Sorteo en Vivo</h2>
+          <p class="text-xs sm:text-sm text-slate-400">Selecciona un número ganador al azar con animación en tiempo real.</p>
+        </div>
+
+        <!-- Roulette Number Frame -->
+        <div class="roulette-frame w-48 h-48 sm:w-56 sm:h-56 rounded-full flex flex-col items-center justify-center relative">
+          <span class="text-[11px] font-semibold uppercase tracking-widest text-amber-400/90 mb-1">Número</span>
+          <span id="roulette-display" class="text-6xl sm:text-7xl font-extrabold text-white tabular-nums tracking-tight">--</span>
+          <span id="roulette-status-tag" class="mt-2 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-white/[0.08] text-slate-300">Listo</span>
+        </div>
+
+        <!-- Eligible Options -->
+        <div class="w-full max-w-md space-y-3">
+          <label class="flex items-center justify-center gap-2.5 text-xs sm:text-sm text-slate-300 cursor-pointer select-none bg-white/[0.04] border border-white/[0.08] rounded-xl px-4 py-2.5">
+            <input type="checkbox" id="roulette-include-reserved" class="w-4 h-4 accent-amber-500 rounded" />
+            <span>Incluir boletos <strong class="text-orange-300">Reservados</strong> en el sorteo</span>
+          </label>
+          <div id="roulette-pool-info" class="text-xs text-slate-400 tabular-nums">Boletos elegibles: 0</div>
+
+          <button type="button" id="roulette-spin-btn" class="w-full inline-flex items-center justify-center gap-2 h-12 rounded-2xl text-base font-bold text-[#090b10] bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 shadow-lg shadow-amber-900/35 transition-all active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed">
+            <i data-lucide="play" class="w-5 h-5 fill-current"></i>
+            <span>¡Girar Ruleta!</span>
+          </button>
+        </div>
+
+        <!-- Winner Card -->
+        <div id="roulette-winner-card" class="hidden w-full max-w-md rounded-2xl p-4 bg-emerald-500/[0.12] border border-emerald-500/35 text-left space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <i data-lucide="trophy" class="w-5 h-5 text-amber-400"></i>
+              <span class="text-sm font-extrabold text-emerald-300">¡Tenemos Ganador!</span>
+            </div>
+            <span id="winner-badge-num" class="px-2.5 py-0.5 rounded-lg bg-amber-400 text-[#090b10] text-sm font-extrabold tabular-nums">#00</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+            <div class="bg-[#07090e]/50 rounded-xl p-2.5 border border-white/[0.06]">
+              <div class="text-slate-400">Participante</div>
+              <div id="winner-name" class="font-bold text-white mt-0.5 truncate">—</div>
+            </div>
+            <div class="bg-[#07090e]/50 rounded-xl p-2.5 border border-white/[0.06]">
+              <div class="text-slate-400">WhatsApp</div>
+              <div id="winner-phone" class="font-bold text-white mt-0.5 truncate tabular-nums">—</div>
+            </div>
+          </div>
+          <a id="winner-wa-link" href="#" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 h-10 rounded-xl text-xs font-bold text-[#04120c] bg-emerald-500 hover:bg-emerald-400 transition-colors">
+            <i data-lucide="message-circle" class="w-4 h-4"></i>
+            <span>Felicitar ganador por WhatsApp</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Session History -->
+      <div class="lg:col-span-5 glass-card rounded-3xl p-5 sm:p-6 flex flex-col gap-4">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <i data-lucide="history" class="w-4 h-4 text-blue-400"></i>
+            <h3 class="text-base font-bold text-white">Historial de la sesión</h3>
+          </div>
+          <button type="button" id="roulette-clear-history-btn" class="text-xs font-medium text-slate-400 hover:text-rose-300 transition-colors">Limpiar</button>
+        </div>
+
+        <div id="roulette-history-list" class="space-y-2.5 max-h-[380px] overflow-y-auto pr-1">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </div>
+
+    <!-- SUB-TAB 3: SETTINGS & PRIZE CUSTOMIZER -->
+    <div id="admin-panel-settings" class="hidden space-y-5">
+      <form id="admin-settings-form" class="space-y-5">
+        <!-- General Config -->
+        <div class="glass-card rounded-3xl p-5 sm:p-6 space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-white/[0.08]">
+            <div>
+              <h2 class="text-lg font-extrabold text-white">Configuración General y Pagos</h2>
+              <p class="text-xs text-slate-400">Los cambios se aplican inmediatamente en la vista pública.</p>
+            </div>
+            <button type="submit" class="inline-flex items-center justify-center gap-2 h-10 px-5 rounded-xl text-sm font-bold text-white bg-blue-600 hover:bg-blue-500 border border-blue-400/30 transition-colors shrink-0">
+              <i data-lucide="check" class="w-4 h-4"></i>
+              <span>Guardar cambios</span>
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div class="space-y-1.5">
+              <label for="cfg-title" class="text-xs font-semibold text-slate-300">Título de la rifa</label>
+              <input id="cfg-title" type="text" class="w-full h-11 px-3.5 rounded-xl bg-[#07090e]/70 border border-white/[0.12] text-sm text-white focus:outline-none focus:border-blue-500" required />
+            </div>
+            <div class="space-y-1.5">
+              <label for="cfg-prize-name" class="text-xs font-semibold text-slate-300">Nombre del premio</label>
+              <input id="cfg-prize-name" type="text" class="w-full h-11 px-3.5 rounded-xl bg-[#07090e]/70 border border-white/[0.12] text-sm text-white focus:outline-none focus:border-blue-500" required />
+            </div>
+            <div class="space-y-1.5">
+              <label for="cfg-price-usd" class="text-xs font-semibold text-slate-300">Precio por boleto (USD)</label>
+              <input id="cfg-price-usd" type="number" step="0.5" min="0.5" class="w-full h-11 px-3.5 rounded-xl bg-[#07090e]/70 border border-white/[0.12] text-sm text-white tabular-nums focus:outline-none focus:border-blue-500" required />
+            </div>
+
+            <!-- Exchange Rate with Auto Toggle & Manual Refresh -->
+            <div class="space-y-1.5 md:col-span-2 lg:col-span-1">
+              <label for="cfg-rate-bs" class="text-xs font-semibold text-slate-300">Tasa BCV (Bs/USD)</label>
+              <div class="flex gap-2">
+                <input id="cfg-rate-bs" type="number" step="0.01" min="1" class="w-full h-11 px-3.5 rounded-xl bg-[#07090e]/70 border border-white/[0.12] text-sm text-white tabular-nums focus:outline-none focus:border-blue-500" required />
+                <button type="button" id="cfg-refresh-rate-btn" class="inline-flex items-center gap-1.5 h-11 px-3 rounded-xl text-xs font-semibold text-amber-300 bg-amber-500/[0.12] hover:bg-amber-500/20 border border-amber-500/30 whitespace-nowrap shrink-0">
+                  <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                  <span>Actualizar ahora</span>
+                </button>
+              </div>
+              <label class="flex items-center gap-2 text-[11px] text-slate-400 pt-1 cursor-pointer">
+                <input id="cfg-auto-rate" type="checkbox" class="w-3.5 h-3.5 accent-emerald-500 rounded" />
+                <span>Actualizar tasa BCV automáticamente cada 5 min</span>
+              </label>
+            </div>
+
+            <div class="space-y-1.5">
+              <label for="cfg-draw-date" class="text-xs font-semibold text-slate-300">Fecha y hora del sorteo</label>
+              <input id="cfg-draw-date" type="datetime-local" class="w-full h-11 px-3.5 rounded-xl bg-[#07090e]/70 border border-white/[0.12] text-sm text-white focus:outline-none focus:border-blue-500 [color-scheme:dark]" required />
+            </div>
+
+            <div class="space-y-1.5">
+              <label for="cfg-whatsapp" class="text-xs font-semibold text-slate-300">WhatsApp del organizador (con código país)</label>
+              <input id="cfg-whatsapp" type="text" inputmode="numeric" placeholder="584248738098" class="w-full h-11 px-3.5 rounded-xl bg-[#07090e]/70 border border-white/[0.12] text-sm text-white tabular-nums focus:outline-none focus:border-blue-500" required />
+            </div>
+
+            <div class="space-y-1.5 md:col-span-2">
+              <label for="cfg-pago-movil" class="text-xs font-semibold text-slate-300">Datos de Pago Móvil</label>
+              <input id="cfg-pago-movil" type="text" class="w-full h-11 px-3.5 rounded-xl bg-[#07090e]/70 border border-white/[0.12] text-sm text-white focus:outline-none focus:border-blue-500" />
+            </div>
+
+            <div class="space-y-1.5">
+              <label for="cfg-admin-pin" class="text-xs font-semibold text-slate-300">PIN de administrador (mín. 4 dígitos)</label>
+              <input id="cfg-admin-pin" type="password" inputmode="numeric" maxlength="10" placeholder="Dejar vacío para mantener actual" class="w-full h-11 px-3.5 rounded-xl bg-[#07090e]/70 border border-white/[0.12] text-sm text-white focus:outline-none focus:border-blue-500" />
+            </div>
+
+            <div class="space-y-1.5">
+              <label for="cfg-zelle" class="text-xs font-semibold text-slate-300">Datos de Zelle</label>
+              <input id="cfg-zelle" type="text" placeholder="correo@ejemplo.com • Titular" class="w-full h-11 px-3.5 rounded-xl bg-[#07090e]/70 border border-white/[0.12] text-sm text-white focus:outline-none focus:border-blue-500" />
+            </div>
+
+            <div class="space-y-1.5">
+              <label for="cfg-binance" class="text-xs font-semibold text-slate-300">Datos de Binance Pay</label>
+              <input id="cfg-binance" type="text" placeholder="Binance ID o correo USDT" class="w-full h-11 px-3.5 rounded-xl bg-[#07090e]/70 border border-white/[0.12] text-sm text-white focus:outline-none focus:border-blue-500" />
+            </div>
+
+            <div class="space-y-1.5 md:col-span-2 lg:col-span-3">
+              <label for="cfg-note" class="text-xs font-semibold text-slate-300">Nota / regla del sorteo</label>
+              <textarea id="cfg-note" rows="2" class="w-full p-3.5 rounded-xl bg-[#07090e]/70 border border-white/[0.12] text-sm text-white focus:outline-none focus:border-blue-500 resize-y"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- Personalizar Premio Block -->
+        <div class="glass-card rounded-3xl p-5 sm:p-6 space-y-5">
+          <div class="pb-3 border-b border-white/[0.08]">
+            <h2 class="text-lg font-extrabold text-white flex items-center gap-2">
+              <i data-lucide="sparkles" class="w-5 h-5 text-amber-400"></i>
+              <span>Personalizar Premio</span>
+            </h2>
+            <p class="text-xs text-slate-400 mt-0.5">Adapta esta misma página para rifar otro teléfono, moto, bicicleta o cualquier premio.</p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <!-- Left fields -->
+            <div class="lg:col-span-7 space-y-4">
+              <div class="space-y-1.5">
+                <label for="cfg-hero-headline" class="text-xs font-semibold text-slate-300">Titular principal (Hero)</label>
+                <input id="cfg-hero-headline" type="text" class="w-full h-11 px-3.5 rounded-xl bg-[#07090e]/70 border border-white/[0.12] text-sm text-white focus:outline-none focus:border-blue-500" />
+              </div>
+
+              <div class="space-y-1.5">
+                <label for="cfg-hero-desc" class="text-xs font-semibold text-slate-300">Descripción corta</label>
+                <textarea id="cfg-hero-desc" rows="2" class="w-full p-3.5 rounded-xl bg-[#07090e]/70 border border-white/[0.12] text-sm text-white focus:outline-none focus:border-blue-500 resize-y"></textarea>
+              </div>
+
+              <div class="space-y-1.5">
+                <label for="cfg-prize-badge" class="text-xs font-semibold text-slate-300">Etiqueta del premio (esquina de la imagen)</label>
+                <input id="cfg-prize-badge" type="text" placeholder="Ej. 100% Nuevo" class="w-full h-11 px-3.5 rounded-xl bg-[#07090e]/70 border border-white/[0.12] text-sm text-white focus:outline-none focus:border-blue-500" />
+              </div>
+
+              <div class="space-y-1.5">
+                <label for="cfg-prize-img-url" class="text-xs font-semibold text-slate-300">URL de imagen del premio (https://...)</label>
+                <div class="flex gap-2">
+                  <input id="cfg-prize-img-url" type="url" placeholder="https://ejemplo.com/premio.jpg" class="w-full h-11 px-3.5 rounded-xl bg-[#07090e]/70 border border-white/[0.12] text-sm text-white focus:outline-none focus:border-blue-500" />
+                  <button type="button" id="cfg-apply-img-url-btn" class="h-11 px-4 rounded-xl text-xs font-semibold text-white bg-white/[0.08] hover:bg-white/[0.14] border border-white/[0.12] shrink-0">Aplicar</button>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2.5 pt-1">
+                <label class="inline-flex items-center gap-2 h-10 px-4 rounded-xl text-xs font-semibold text-blue-300 bg-blue-500/[0.12] hover:bg-blue-500/[0.22] border border-blue-500/30 cursor-pointer transition-colors">
+                  <i data-lucide="image" class="w-4 h-4"></i>
+                  <span>Subir foto local (máx. 2.5 MB)</span>
+                  <input type="file" id="cfg-prize-img-file" accept="image/*" class="hidden" />
+                </label>
+                <button type="button" id="cfg-restore-img-btn" class="inline-flex items-center gap-2 h-10 px-4 rounded-xl text-xs font-semibold text-slate-300 bg-white/[0.05] hover:bg-white/[0.10] border border-white/10 transition-colors">
+                  <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                  <span>Restaurar imagen por defecto</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Right live preview -->
+            <div class="lg:col-span-5">
+              <div class="text-xs font-semibold text-slate-300 mb-2">Vista previa de la imagen</div>
+              <div class="relative rounded-2xl overflow-hidden bg-[#07090e] border border-white/[0.12] aspect-[4/3]">
+                <img id="cfg-img-preview" src="" alt="Vista previa del premio" class="w-full h-full object-cover" />
+              </div>
+              <p class="text-[11px] text-slate-500 mt-2">Sugerencia: usa imágenes horizontales (4:3) o cuadradas con fondo oscuro para un mejor contraste.</p>
+            </div>
+          </div>
+
+          <!-- 4 Quick Specs -->
+          <div class="space-y-3 pt-2 border-t border-white/[0.08]">
+            <div class="text-xs font-bold uppercase tracking-wider text-slate-400">4 Características rápidas</div>
+            <div id="cfg-specs-inputs" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              <!-- Rendered by JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Save + Reset Demo Data -->
+        <div class="glass-card rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+          <button type="button" id="admin-restore-demo-btn" class="inline-flex items-center justify-center gap-2 h-11 px-4 rounded-xl text-xs sm:text-sm font-semibold text-amber-300 bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 transition-colors">
+            <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+            <span>Restaurar datos de ejemplo</span>
+          </button>
+
+          <button type="submit" class="inline-flex items-center justify-center gap-2 h-11 px-6 rounded-xl text-sm font-bold text-white bg-blue-600 hover:bg-blue-500 border border-blue-400/30 shadow-lg shadow-blue-900/30 transition-colors">
+            <i data-lucide="check" class="w-4 h-4"></i>
+            <span>Guardar toda la configuración</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- FLOATING BOTTOM SELECTION BAR -->
+  <div id="floating-selection-bar" class="hidden fixed bottom-3 sm:bottom-5 left-1/2 -translate-x-1/2 z-30 w-[calc(100%-1.5rem)] max-w-3xl glass-card-strong rounded-2xl p-3 sm:p-3.5 border border-amber-400/30 animate-bar-up">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div class="flex flex-col gap-1.5 min-w-0 flex-1">
+        <div class="flex items-baseline justify-between sm:justify-start gap-3 flex-wrap">
+          <span class="text-xs sm:text-sm font-bold text-white tabular-nums">
+            <span id="float-count" class="text-amber-400">0</span> seleccionado(s)
+          </span>
+          <div class="flex items-baseline gap-2 tabular-nums">
+            <span id="float-total-usd" class="text-sm sm:text-base font-extrabold text-amber-400">$0</span>
+            <span id="float-total-bs" class="text-xs font-medium text-slate-300">0,00 Bs</span>
+          </div>
+        </div>
+        <div id="float-chips" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+          <!-- Removable chips rendered by JS -->
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button type="button" id="float-clear-btn" class="h-10 px-3.5 rounded-xl text-xs font-semibold text-slate-300 bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 transition-colors">
+          Limpiar
+        </button>
+        <button type="button" id="float-reserve-btn" class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 h-10 px-5 rounded-xl text-xs sm:text-sm font-bold text-[#090b10] bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 shadow-lg shadow-amber-900/30 transition-all active:scale-[0.98]">
+          <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+          <span>Reservar ahora</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: RESERVATION -->
+  <div id="modal-reserve" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/75 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="reserve-modal-title">
+    <div class="glass-card-strong w-full sm:max-w-lg max-h-[92vh] overflow-y-auto rounded-t-3xl sm:rounded-3xl p-5 sm:p-6 space-y-5 animate-modal">
+      <!-- Header -->
+      <div class="flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center shrink-0">
+            <i data-lucide="ticket" class="w-4 h-4 text-amber-400"></i>
+          </div>
+          <h2 id="reserve-modal-title" class="text-lg font-extrabold text-white truncate">Reservar mis números</h2>
+        </div>
+        <button type="button" data-close-modal="modal-reserve" aria-label="Cerrar modal" class="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-white/[0.08] transition-colors">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Form Step -->
+      <form id="reserve-form" class="space-y-4">
+        <!-- Summary Box -->
+        <div class="rounded-2xl p-3.5 bg-white/[0.04] border border-white/[0.09] space-y-2">
+          <div class="flex items-center justify-between gap-2 text-xs text-slate-400">
+            <span>Números seleccionados</span>
+            <span id="reserve-summary-count" class="font-semibold text-amber-400 tabular-nums">0 boletos</span>
+          </div>
+          <div id="reserve-summary-chips" class="flex flex-wrap gap-1.5"></div>
+          <div class="pt-2 border-t border-white/[0.08] flex items-baseline justify-between gap-2 tabular-nums">
+            <span class="text-xs font-semibold text-slate-300">Total a pagar</span>
+            <div class="text-right">
+              <div id="reserve-total-usd" class="text-xl font-extrabold text-amber-400 leading-none">$0</div>
+              <div id="reserve-total-bs" class="text-xs font-medium text-slate-300 mt-1">0,00 Bs</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="space-y-1.5">
+            <label for="res-name" class="text-xs font-semibold text-slate-300">Nombre completo <span class="text-rose-400">*</span></label>
+            <input id="res-name" type="text" required placeholder="Ej. María Pérez" class="w-full h-11 px-3.5 rounded-xl bg-[#07090e]/80 border border-white/[0.12] text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/25" />
+          </div>
+          <div class="space-y-1.5">
+            <label for="res-phone" class="text-xs font-semibold text-slate-300">WhatsApp / Teléfono <span class="text-rose-400">*</span></label>
+            <input id="res-phone" type="tel" inputmode="tel" required placeholder="Ej. 04141234567" class="w-full h-11 px-3.5 rounded-xl bg-[#07090e]/80 border border-white/[0.12] text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/25 tabular-nums" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="space-y-1.5">
+            <label for="res-method" class="text-xs font-semibold text-slate-300">Método de pago</label>
+            <select id="res-method" class="w-full h-11 px-3.5 rounded-xl bg-[#07090e]/80 border border-white/[0.12] text-sm text-white focus:outline-none focus:border-blue-500">
+              <option value="Pago Móvil">Pago Móvil</option>
+              <option value="Zelle">Zelle</option>
+              <option value="Binance USDT">Binance USDT</option>
+              <option value="Efectivo">Efectivo</option>
+            </select>
+          </div>
+          <div class="space-y-1.5">
+            <label for="res-ref" class="text-xs font-semibold text-slate-300">Referencia <span class="text-slate-500">(opcional)</span></label>
+            <input id="res-ref" type="text" placeholder="Últimos 4-6 dígitos" class="w-full h-11 px-3.5 rounded-xl bg-[#07090e]/80 border border-white/[0.12] text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-blue-500 tabular-nums" />
+          </div>
+        </div>
+
+        <!-- Dynamic Payment Info Box -->
+        <div class="rounded-2xl p-3.5 bg-blue-500/10 border border-blue-500/25 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span id="res-payment-label" class="text-xs font-bold text-blue-300">Datos para Pago Móvil</span>
+            <button type="button" id="res-copy-payment-btn" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-semibold text-white bg-blue-600/80 hover:bg-blue-500 transition-colors">
+              <i data-lucide="copy" class="w-3 h-3"></i>
+              <span>Copiar</span>
+            </button>
+          </div>
+          <p id="res-payment-details" class="text-xs text-slate-200 leading-relaxed break-words"></p>
+        </div>
+
+        <button type="submit" class="w-full inline-flex items-center justify-center gap-2 h-12 rounded-2xl text-sm sm:text-base font-bold text-[#090b10] bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 shadow-lg shadow-amber-900/35 transition-all active:scale-[0.98]">
+          <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+          <span>Confirmar reserva</span>
+        </button>
+      </form>
+
+      <!-- Success Step -->
+      <div id="reserve-success" class="hidden space-y-5 text-center py-2">
+        <div class="w-16 h-16 mx-auto rounded-full bg-emerald-500/15 border border-emerald-500/40 flex items-center justify-center">
+          <i data-lucide="check-circle-2" class="w-8 h-8 text-emerald-400"></i>
+        </div>
+        <div class="space-y-1.5">
+          <h3 class="text-xl font-extrabold text-white">¡Números apartados con éxito!</h3>
+          <p class="text-xs sm:text-sm text-slate-300">Envíanos tu comprobante por WhatsApp para confirmar y pasar tus boletos a estado <strong class="text-emerald-400">Pagado</strong>.</p>
+        </div>
+
+        <div id="reserve-success-summary" class="rounded-2xl p-4 bg-white/[0.04] border border-white/[0.09] text-left text-xs space-y-1.5"></div>
+
+        <div class="space-y-2.5">
+          <a id="reserve-wa-link" href="#" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 h-12 rounded-2xl text-sm font-bold text-[#04120c] bg-emerald-500 hover:bg-emerald-400 shadow-lg shadow-emerald-900/40 transition-colors">
+            <i data-lucide="message-circle" class="w-5 h-5"></i>
+            <span>Enviar comprobante por WhatsApp</span>
+          </a>
+          <button type="button" data-close-modal="modal-reserve" class="w-full h-11 rounded-xl text-xs font-semibold text-slate-300 bg-white/[0.06] hover:bg-white/[0.11] border border-white/10 transition-colors">
+            Volver al tablero
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: VERIFY MY TICKETS -->
+  <div id="modal-verify" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/75 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="verify-modal-title">
+    <div class="glass-card-strong w-full sm:max-w-lg max-h-[88vh] overflow-y-auto rounded-t-3xl sm:rounded-3xl p-5 sm:p-6 space-y-4 animate-modal">
+      <div class="flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-blue-500/15 border border-blue-500/30 flex items-center justify-center">
+            <i data-lucide="search" class="w-4 h-4 text-blue-400"></i>
+          </div>
+          <h2 id="verify-modal-title" class="text-lg font-extrabold text-white">Verificar Mis Boletos</h2>
+        </div>
+        <button type="button" data-close-modal="modal-verify" aria-label="Cerrar verificador" class="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-white/[0.08] transition-colors">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <p class="text-xs sm:text-sm text-slate-400">Consulta por número de boleto (<span class="text-slate-200 tabular-nums">00-99</span>), tu teléfono o tu nombre.</p>
+
+      <div class="relative">
+        <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+        <input
+          id="verify-input"
+          type="text"
+          placeholder="Ej. 07, 04141234567 o Carlos..."
+          class="w-full h-12 pl-10 pr-4 rounded-xl bg-[#07090e]/80 border border-white/[0.12] text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/25"
+        />
+      </div>
+
+      <div id="verify-results" class="space-y-2.5 min-h-[120px]">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: ADMIN LOGIN (Strictly NO PIN hints in UI) -->
+  <div id="modal-admin-login" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="admin-login-title">
+    <div class="glass-card-strong w-full max-w-sm rounded-3xl p-6 space-y-5 animate-modal">
+      <div class="flex items-start justify-between gap-2">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-blue-500/15 border border-blue-500/30 flex items-center justify-center">
+            <i data-lucide="lock" class="w-5 h-5 text-blue-400"></i>
+          </div>
+          <div>
+            <h2 id="admin-login-title" class="text-lg font-extrabold text-white">Acceso Restringido</h2>
+            <p class="text-xs text-slate-400">Ingresa tu clave numérica</p>
+          </div>
+        </div>
+        <button type="button" data-close-modal="modal-admin-login" aria-label="Cerrar" class="p-1.5 rounded-xl text-slate-400 hover:text-white hover:bg-white/[0.08]">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form id="admin-login-form" class="space-y-4">
+        <div class="relative">
+          <input
+            id="admin-pin-input"
+            type="password"
+            inputmode="numeric"
+            autocomplete="off"
+            maxlength="10"
+            placeholder="••••"
+            aria-label="Clave de administrador"
+            required
+            class="w-full h-12 px-4 pr-11 rounded-xl bg-[#07090e]/85 border border-white/15 text-center text-xl tracking-[0.4em] font-bold text-white placeholder:text-slate-600 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/25"
+          />
+          <button type="button" id="toggle-pin-vis" aria-label="Mostrar u ocultar clave" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white p-1">
+            <i data-lucide="eye" id="toggle-pin-icon" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <p id="admin-login-error" class="hidden text-xs font-semibold text-rose-400 text-center">Clave incorrecta. Intenta de nuevo.</p>
+
+        <button type="submit" class="w-full h-12 rounded-xl text-sm font-bold text-white bg-blue-600 hover:bg-blue-500 border border-blue-400/30 shadow-lg shadow-blue-900/40 transition-all active:scale-[0.98]">
+          Ingresar al panel
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: CUSTOM CONFIRMATION -->
+  <div id="modal-confirm" class="hidden fixed inset-0 z-[80] flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+    <div class="glass-card-strong w-full max-w-sm rounded-3xl p-6 space-y-5 animate-modal">
+      <div class="flex items-start gap-3">
+        <div id="confirm-icon-wrap" class="w-10 h-10 rounded-xl bg-rose-500/15 border border-rose-500/30 flex items-center justify-center shrink-0">
+          <i data-lucide="alert-triangle" id="confirm-icon" class="w-5 h-5 text-rose-400"></i>
+        </div>
+        <div class="space-y-1 min-w-0">
+          <h2 id="confirm-title" class="text-base font-extrabold text-white">Confirmar acción</h2>
+          <p id="confirm-message" class="text-xs sm:text-sm text-slate-300 leading-relaxed"></p>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-end gap-2.5">
+        <button type="button" id="confirm-cancel-btn" class="h-10 px-4 rounded-xl text-xs sm:text-sm font-semibold text-slate-300 bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 transition-colors">
+          Cancelar
+        </button>
+        <button type="button" id="confirm-ok-btn" class="h-10 px-4 rounded-xl text-xs sm:text-sm font-bold text-white bg-rose-600 hover:bg-rose-500 transition-colors">
+          Confirmar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =====================================================================
+       * CONSTANTS & DEFAULT DATA
+       * ===================================================================== */
+      const STORAGE_KEY = 'rifa_iphone13_state_v1';
+      const BCV_API_URL = 'https://ve.dolarapi.com/v1/dolares/oficial';
+      const FALLBACK_RATE_BS = 948.97;
+      const AUTO_RATE_INTERVAL_MS = 5 * 60 * 1000;
+      const MAX_IMAGE_BYTES = 2.5 * 1024 * 1024;
+      const DEFAULT_ADMIN_PIN = '1234';
+      const DEFAULT_PRIZE_IMAGE = 'data:image/jpeg;base64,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';
+
+      function getDefaultDrawDate() {
+        const d = new Date();
+        d.setDate(d.getDate() + 7);
+        d.setHours(20, 0, 0, 0);
+        const pad = (n) => String(n).padStart(2, '0');
+        return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+      }
+
+      function createSampleTickets() {
+        const now = Date.now();
+        const iso = (hoursAgo) => new Date(now - hoursAgo * 3600000).toISOString();
+        return {
+          '03': { status: 'paid', name: 'Carlos Rodríguez', phone: '04141238890', method: 'Pago Móvil', ref: '482910', createdAt: iso(42) },
+          '07': { status: 'paid', name: 'María Fernández', phone: '04249876543', method: 'Zelle', ref: 'ZL-9041', createdAt: iso(38) },
+          '12': { status: 'reserved', name: 'Luis Martínez', phone: '04125551234', method: 'Pago Móvil', ref: '', createdAt: iso(9) },
+          '19': { status: 'paid', name: 'Andrea Gómez', phone: '04167772233', method: 'Binance USDT', ref: 'BN-77219', createdAt: iso(31) },
+          '24': { status: 'paid', name: 'José Morales', phone: '04241112233', method: 'Pago Móvil', ref: '330192', createdAt: iso(27) },
+          '31': { status: 'reserved', name: 'Sofía Castillo', phone: '04148889900', method: 'Pago Móvil', ref: '110284', createdAt: iso(5) },
+          '42': { status: 'paid', name: 'Daniel Herrera', phone: '04124445566', method: 'Efectivo', ref: 'EF-001', createdAt: iso(22) },
+          '55': { status: 'paid', name: 'Valentina Ruiz', phone: '04246667788', method: 'Pago Móvil', ref: '998120', createdAt: iso(18) },
+          '68': { status: 'reserved', name: 'Alejandro Díaz', phone: '04162223344', method: 'Binance USDT', ref: '', createdAt: iso(4) },
+          '77': { status: 'paid', name: 'Camila Mendoza', phone: '04143334455', method: 'Zelle', ref: 'ZL-5510', createdAt: iso(14) },
+          '84': { status: 'reserved', name: 'Gabriel Silva', phone: '04245556677', method: 'Pago Móvil', ref: '774311', createdAt: iso(2) },
+          '91': { status: 'paid', name: 'Isabella Torres', phone: '04129990011', method: 'Pago Móvil', ref: '662019', createdAt: iso(11) }
+        };
+      }
+
+      function createDefaultState() {
+        return {
+          config: {
+            title: 'Rifa iPhone 13',
+            prizeName: 'iPhone 13 • 128 GB',
+            priceUsd: 5,
+            rateBs: FALLBACK_RATE_BS,
+            autoRate: true,
+            lastRateSource: 'fallback',
+            lastRateUpdated: null,
+            drawDate: getDefaultDrawDate(),
+            organizerWhatsapp: '584248738098',
+            pagoMovil: 'Banco de Venezuela (0102) • CI: V-14617800 • Telf: 04248738098',
+            zelle: 'rifaiphone13@ejemplo.com • Titular: Rifa iPhone 13',
+            binance: 'Binance ID: 000000000 • USDT (Red BEP20/TRC20)',
+            adminPin: DEFAULT_ADMIN_PIN,
+            note: 'El sorteo se realizará en vivo al completar la fecha indicada o al agotarse los 100 números. Los boletos reservados deben pagarse en un lapso máximo de 2 horas; de lo contrario podrán liberarse. ¡Mucha suerte a todos!',
+            heroHeadline: 'Llévate un iPhone 13 totalmente nuevo',
+            heroDescription: 'Elige tus números de la suerte del 00 al 99, paga de forma rápida en bolívares a tasa BCV o en divisas y recibe confirmación directa por WhatsApp.',
+            prizeBadge: '100% Nuevo',
+            prizeImage: DEFAULT_PRIZE_IMAGE,
+            specs: [
+              { label: 'Capacidad', value: '128 GB' },
+              { label: 'Pantalla', value: '6.1" OLED' },
+              { label: 'Cámara dual', value: '12 MP 4K' },
+              { label: 'Estado', value: 'Libre / Sellado' }
+            ]
+          },
+          tickets: createSampleTickets()
+        };
+      }
+
+      /* =====================================================================
+       * RUNTIME STATE
+       * ===================================================================== */
+      let state = loadState();
+      let selectedNumbers = new Set();
+      let activeFilter = 'all';
+      let searchQuery = '';
+      let highlightedNumber = null;
+      let adminAuthenticated = false;
+      let activeAdminTab = 'tickets';
+      let rouletteHistory = [];
+      let isSpinning = false;
+      let autoRateTimer = null;
+      let countdownTimer = null;
+      let confirmResolver = null;
+      let pendingCustomImage = null;
+
+      /* =====================================================================
+       * UTILITIES (Safe Storage, Clipboard, Format, Sanitization, UI Feedback)
+       * ===================================================================== */
+      function escapeHtml(str) {
+        if (str === null || str === undefined) return '';
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function sanitizeImageUrl(url) {
+        if (!url || typeof url !== 'string') return DEFAULT_PRIZE_IMAGE;
+        const trimmed = url.trim();
+        if (
+          trimmed.startsWith('data:image/') ||
+          trimmed.startsWith('https://') ||
+          trimmed.startsWith('http://')
+        ) {
+          return trimmed;
+        }
+        return DEFAULT_PRIZE_IMAGE;
+      }
+
+      function formatTicketNum(n) {
+        return String(n).padStart(2, '0');
+      }
+
+      function formatUsd(val) {
+        const num = Number(val) || 0;
+        const isWhole = Math.abs(num - Math.round(num)) < 0.001;
+        return '$' + (isWhole ? Math.round(num).toLocaleString('en-US') : num.toFixed(2));
+      }
+
+      function formatBs(val) {
+        const num = Number(val) || 0;
+        return num.toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' Bs';
+      }
+
+      function formatRate(val) {
+        const num = Number(val) || FALLBACK_RATE_BS;
+        return num.toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+
+      function formatDrawDate(localIso) {
+        if (!localIso) return 'Fecha por confirmar';
+        const d = new Date(localIso);
+        if (Number.isNaN(d.getTime())) return 'Fecha por confirmar';
+        return d.toLocaleString('es-VE', {
+          day: '2-digit',
+          month: 'short',
+          year: 'numeric',
+          hour: '2-digit',
+          minute: '2-digit',
+          hour12: true
+        });
+      }
+
+      function formatShortDate(iso) {
+        if (!iso) return '—';
+        const d = new Date(iso);
+        if (Number.isNaN(d.getTime())) return '—';
+        return d.toLocaleString('es-VE', {
+          day: '2-digit',
+          month: '2-digit',
+          hour: '2-digit',
+          minute: '2-digit',
+          hour12: true
+        });
+      }
+
+      function abbreviateName(fullName) {
+        if (!fullName || typeof fullName !== 'string') return 'Participante';
+        const parts = fullName.trim().split(/\s+/).filter(Boolean);
+        if (parts.length === 0) return 'Participante';
+        if (parts.length === 1) return parts[0];
+        const first = parts[0];
+        const lastInitial = parts[parts.length - 1].charAt(0).toUpperCase();
+        return `${first} ${lastInitial}.`;
+      }
+
+      function cleanPhoneDigits(phone) {
+        return String(phone || '').replace(/\D/g, '');
+      }
+
+      function normalizeWaNumber(phone) {
+        let digits = cleanPhoneDigits(phone);
+        if (!digits) return '';
+        if (digits.startsWith('0') && digits.length === 11) {
+          digits = '58' + digits.slice(1);
+        }
+        return digits;
+      }
+
+      function csvEscape(value) {
+        let s = String(value ?? '');
+        if (/^[=@\t\r]/.test(s)) {
+          s = "'" + s;
+        }
+        return '"' + s.replace(/"/g, '""') + '"';
+      }
+
+      function loadState() {
+        const defaults = createDefaultState();
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return defaults;
+          const parsed = JSON.parse(raw);
+          if (!parsed || typeof parsed !== 'object') return defaults;
+
+          const mergedConfig = Object.assign({}, defaults.config, parsed.config || {});
+          if (!Array.isArray(mergedConfig.specs) || mergedConfig.specs.length !== 4) {
+            mergedConfig.specs = defaults.config.specs;
+          }
+          if (!mergedConfig.prizeImage) {
+            mergedConfig.prizeImage = DEFAULT_PRIZE_IMAGE;
+          }
+          if (!mergedConfig.adminPin) {
+            mergedConfig.adminPin = DEFAULT_ADMIN_PIN;
+          }
+          const validTickets = {};
+          if (parsed.tickets && typeof parsed.tickets === 'object') {
+            Object.keys(parsed.tickets).forEach((k) => {
+              const num = Number(k);
+              if (Number.isInteger(num) && num >= 0 && num <= 99) {
+                const t = parsed.tickets[k];
+                if (t && (t.status === 'paid' || t.status === 'reserved')) {
+                  validTickets[formatTicketNum(num)] = t;
+                }
+              }
+            });
+          }
+          return { config: mergedConfig, tickets: validTickets };
+        } catch (err) {
+          return defaults;
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          return true;
+        } catch (err) {
+          showToast('No se pudo guardar localmente (posible límite de almacenamiento).', 'error');
+          return false;
+        }
+      }
+
+      async function copyText(text, label = 'Datos copiados al portapapeles') {
+        const value = String(text || '');
+        if (!value) return;
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(value);
+            showToast(label, 'success');
+            return;
+          }
+          throw new Error('Clipboard API unavailable');
+        } catch (_) {
+          try {
+            const ta = document.createElement('textarea');
+            ta.value = value;
+            ta.setAttribute('readonly', '');
+            ta.style.position = 'fixed';
+            ta.style.top = '-9999px';
+            ta.style.left = '-9999px';
+            document.body.appendChild(ta);
+            ta.select();
+            ta.setSelectionRange(0, value.length);
+            const ok = document.execCommand('copy');
+            document.body.removeChild(ta);
+            if (ok) {
+              showToast(label, 'success');
+            } else {
+              showToast('No se pudo copiar automáticamente.', 'warning');
+            }
+          } catch (e) {
+            showToast('No se pudo copiar automáticamente.', 'warning');
+          }
+        }
+      }
+
+      function showToast(message, type = 'info') {
+        const container = document.getElementById('toast-container');
+        if (!container) return;
+
+        const styles = {
+          success: {
+            bg: 'bg-[#0c1a16]/95 border-emerald-500/40 text-emerald-100',
+            icon: 'check-circle-2',
+            iconColor: 'text-emerald-400'
+          },
+          error: {
+            bg: 'bg-[#1d0f13]/95 border-rose-500/40 text-rose-100',
+            icon: 'alert-circle',
+            iconColor: 'text-rose-400'
+          },
+          warning: {
+            bg: 'bg-[#1c150c]/95 border-amber-500/40 text-amber-100',
+            icon: 'alert-triangle',
+            iconColor: 'text-amber-400'
+          },
+          info: {
+            bg: 'bg-[#0e1626]/95 border-blue-500/40 text-slate-100',
+            icon: 'info',
+            iconColor: 'text-blue-400'
+          }
+        };
+
+        const st = styles[type] || styles.info;
+        const el = document.createElement('div');
+        el.className = `pointer-events-auto w-full sm:w-auto sm:min-w-[260px] max-w-sm rounded-2xl border px-3.5 py-2.5 shadow-2xl backdrop-blur-md flex items-center gap-2.5 text-xs sm:text-sm font-medium animate-toast ${st.bg}`;
+        el.setAttribute('role', 'status');
+        el.innerHTML = `
+          <i data-lucide="${st.icon}" class="w-4 h-4 shrink-0 ${st.iconColor}"></i>
+          <span class="leading-snug break-words">${escapeHtml(message)}</span>
+        `;
+        container.appendChild(el);
+        refreshIcons(el);
+
+        setTimeout(() => {
+          el.style.transition = 'opacity 0.22s ease, transform 0.22s ease';
+          el.style.opacity = '0';
+          el.style.transform = 'translateY(-6px)';
+          setTimeout(() => el.remove(), 240);
+        }, 3400);
+      }
+
+      function showConfirm({ title, message, confirmLabel = 'Confirmar', tone = 'danger' }) {
+        return new Promise((resolve) => {
+          confirmResolver = resolve;
+          const modal = document.getElementById('modal-confirm');
+          document.getElementById('confirm-title').textContent = title;
+          document.getElementById('confirm-message').textContent = message;
+
+          const okBtn = document.getElementById('confirm-ok-btn');
+          const iconWrap = document.getElementById('confirm-icon-wrap');
+          const icon = document.getElementById('confirm-icon');
+
+          okBtn.textContent = confirmLabel;
+          if (tone === 'amber') {
+            okBtn.className = 'h-10 px-4 rounded-xl text-xs sm:text-sm font-bold text-[#090b10] bg-amber-400 hover:bg-amber-300 transition-colors';
+            iconWrap.className = 'w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center shrink-0';
+            icon.className = 'w-5 h-5 text-amber-400';
+          } else {
+            okBtn.className = 'h-10 px-4 rounded-xl text-xs sm:text-sm font-bold text-white bg-rose-600 hover:bg-rose-500 transition-colors';
+            iconWrap.className = 'w-10 h-10 rounded-xl bg-rose-500/15 border border-rose-500/30 flex items-center justify-center shrink-0';
+            icon.className = 'w-5 h-5 text-rose-400';
+          }
+          modal.classList.remove('hidden');
+          refreshIcons(modal);
+        });
+      }
+
+      function closeConfirm(result) {
+        const modal = document.getElementById('modal-confirm');
+        modal.classList.add('hidden');
+        if (confirmResolver) {
+          const fn = confirmResolver;
+          confirmResolver = null;
+          fn(Boolean(result));
+        }
+      }
+
+      function openModal(id) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+        refreshIcons(el);
+      }
+
+      function closeModal(id) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.classList.add('hidden');
+        const anyOpen = ['modal-reserve', 'modal-verify', 'modal-admin-login', 'modal-confirm'].some(
+          (mid) => !document.getElementById(mid).classList.contains('hidden')
+        );
+        if (!anyOpen) {
+          document.body.style.overflow = '';
+        }
+      }
+
+      function fireConfetti(big = false) {
+        if (typeof window.confetti !== 'function') return;
+        try {
+          if (big) {
+            window.confetti({ particleCount: 90, spread: 75, origin: { y: 0.58 }, colors: ['#f59e0b', '#10b981', '#3b82f6', '#ffffff'] });
+            setTimeout(() => {
+              window.confetti({ particleCount: 55, angle: 60, spread: 60, origin: { x: 0.1, y: 0.65 }, colors: ['#f59e0b', '#10b981', '#3b82f6'] });
+              window.confetti({ particleCount: 55, angle: 120, spread: 60, origin: { x: 0.9, y: 0.65 }, colors: ['#f59e0b', '#10b981', '#3b82f6'] });
+            }, 200);
+          } else {
+            window.confetti({ particleCount: 65, spread: 65, origin: { y: 0.62 }, colors: ['#f59e0b', '#10b981', '#3b82f6'] });
+          }
+        } catch (_) {}
+      }
+
+      function refreshIcons(root) {
+        if (window.lucide && typeof window.lucide.createIcons === 'function') {
+          try {
+            window.lucide.createIcons(root ? { nodes: [root] } : undefined);
+          } catch (_) {
+            try { window.lucide.createIcons(); } catch (__) {}
+          }
+        }
+      }
+
+      /* =====================================================================
+       * STATS HELPERS
+       * ===================================================================== */
+      function getBoardStats() {
+        let paid = 0;
+        let reserved = 0;
+        for (let i = 0; i < 100; i++) {
+          const t = state.tickets[formatTicketNum(i)];
+          if (t) {
+            if (t.status === 'paid') paid++;
+            else if (t.status === 'reserved') reserved++;
+          }
+        }
+        const available = 100 - paid - reserved;
+        const occupied = paid + reserved;
+        return { paid, reserved, available, occupied };
+      }
+
+      function getPaymentMethodDetails(method) {
+        const c = state.config;
+        switch (method) {
+          case 'Pago Móvil':
+            return { label: 'Datos para Pago Móvil', text: c.pagoMovil || 'No configurado' };
+          case 'Zelle':
+            return { label: 'Datos para Zelle', text: c.zelle || 'No configurado' };
+          case 'Binance USDT':
+            return { label: 'Datos para Binance Pay', text: c.binance || 'No configurado' };
+          case 'Efectivo':
+            return { label: 'Pago en Efectivo', text: 'Coordina la entrega en persona vía WhatsApp al confirmar tu reserva.' };
+          default:
+            return { label: 'Datos de pago', text: c.pagoMovil || 'Coordina vía WhatsApp.' };
+        }
+      }
+
+      /* =====================================================================
+       * EXCHANGE RATE SERVICE (BCV live API + 5-minute interval)
+       * ===================================================================== */
+      async function fetchBcvRate(manual = false) {
+        const icon = document.getElementById('hero-refresh-icon');
+        if (icon) icon.classList.add('animate-spin');
+
+        try {
+          const controller = new AbortController();
+          const timeoutId = setTimeout(() => controller.abort(), 8000);
+          const res = await fetch(BCV_API_URL, { signal: controller.signal, cache: 'no-store' });
+          clearTimeout(timeoutId);
+
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const data = await res.json();
+          const rate = Number(data?.promedio ?? data?.venta ?? data?.compra);
+          if (!Number.isFinite(rate) || rate <= 0) throw new Error('Invalid rate');
+
+          state.config.rateBs = Number(rate.toFixed(2));
+          state.config.lastRateSource = 'live';
+          state.config.lastRateUpdated = new Date().toISOString();
+          saveState();
+          renderAll();
+
+          if (manual) {
+            showToast(`Tasa BCV actualizada: ${formatRate(state.config.rateBs)} Bs/$`, 'success');
+          }
+        } catch (_) {
+          if (!state.config.rateBs || !Number.isFinite(Number(state.config.rateBs))) {
+            state.config.rateBs = FALLBACK_RATE_BS;
+          }
+          if (state.config.lastRateSource !== 'manual') {
+            state.config.lastRateSource = 'fallback';
+          }
+          renderRateIndicators();
+          if (manual) {
+            showToast(`No se pudo conectar con la API BCV. Usando ${formatRate(state.config.rateBs)} Bs/$.`, 'warning');
+          }
+        } finally {
+          if (icon) icon.classList.remove('animate-spin');
+        }
+      }
+
+      function setupAutoRateTimer() {
+        if (autoRateTimer) {
+          clearInterval(autoRateTimer);
+          autoRateTimer = null;
+        }
+        if (state.config.autoRate) {
+          autoRateTimer = setInterval(() => fetchBcvRate(false), AUTO_RATE_INTERVAL_MS);
+        }
+      }
+
+      /* =====================================================================
+       * COUNTDOWN TIMER
+       * ===================================================================== */
+      function updateCountdown() {
+        const target = new Date(state.config.drawDate).getTime();
+        const now = Date.now();
+        const dEl = document.getElementById('cd-days');
+        const hEl = document.getElementById('cd-hours');
+        const mEl = document.getElementById('cd-mins');
+        const sEl = document.getElementById('cd-secs');
+        if (!dEl || !hEl || !mEl || !sEl) return;
+
+        if (Number.isNaN(target) || target <= now) {
+          dEl.textContent = '00';
+          hEl.textContent = '00';
+          mEl.textContent = '00';
+          sEl.textContent = '00';
+          return;
+        }
+
+        const diff = target - now;
+        const days = Math.floor(diff / 86400000);
+        const hours = Math.floor((diff % 86400000) / 3600000);
+        const mins = Math.floor((diff % 3600000) / 60000);
+        const secs = Math.floor((diff % 60000) / 1000);
+
+        dEl.textContent = String(days).padStart(2, '0');
+        hEl.textContent = String(hours).padStart(2, '0');
+        mEl.textContent = String(mins).padStart(2, '0');
+        sEl.textContent = String(secs).padStart(2, '0');
+      }
+
+      /* =====================================================================
+       * RENDERERS: PUBLIC VIEW
+       * ===================================================================== */
+      function renderRateIndicators() {
+        const dot = document.getElementById('bcv-status-dot');
+        const label = document.getElementById('hero-bcv-label');
+        const priceUsdEl = document.getElementById('hero-price-usd');
+        const priceBsEl = document.getElementById('hero-price-bs');
+
+        const priceUsd = Number(state.config.priceUsd) || 5;
+        const rate = Number(state.config.rateBs) || FALLBACK_RATE_BS;
+
+        if (priceUsdEl) priceUsdEl.textContent = formatUsd(priceUsd);
+        if (priceBsEl) priceBsEl.textContent = formatBs(priceUsd * rate);
+        if (label) label.textContent = `BCV: ${formatRate(rate)} Bs/$`;
+
+        if (dot) {
+          const isLive = state.config.lastRateSource === 'live';
+          dot.className = `w-2 h-2 rounded-full shrink-0 ${isLive ? 'bg-emerald-400 animate-pulse' : 'bg-amber-400 animate-pulse'}`;
+          dot.title = isLive ? 'Tasa BCV en vivo' : 'Tasa de respaldo / manual';
+        }
+      }
+
+      function renderHero() {
+        const c = state.config;
+        const stats = getBoardStats();
+
+        document.title = `${c.title} • Sorteo Online Venezuela`;
+        document.getElementById('header-title').textContent = c.title;
+        document.getElementById('footer-brand').textContent = `${c.title} • Venezuela`;
+        document.getElementById('hero-headline').textContent = c.heroHeadline || c.title;
+        document.getElementById('hero-description').textContent = c.heroDescription || '';
+        document.getElementById('hero-prize-name').textContent = c.prizeName || c.title;
+        document.getElementById('hero-prize-badge').textContent = c.prizeBadge || '100% Nuevo';
+        document.getElementById('public-raffle-note').textContent = c.note || '';
+
+        const prizeImg = document.getElementById('hero-prize-img');
+        const safeSrc = sanitizeImageUrl(c.prizeImage);
+        if (prizeImg.getAttribute('src') !== safeSrc) {
+          prizeImg.setAttribute('src', safeSrc);
+        }
+        prizeImg.alt = c.prizeName || 'Premio principal';
+
+        // Availability badge
+        const badge = document.getElementById('hero-status-badge');
+        if (stats.available === 0) {
+          badge.className = 'inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold tracking-wide bg-rose-500/15 text-rose-300 border border-rose-500/35';
+          badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-rose-400"></span><span>¡Tablero agotado!</span>`;
+        } else if (stats.available <= 20) {
+          badge.className = 'inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold tracking-wide bg-amber-500/15 text-amber-300 border border-amber-500/35';
+          badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span><span>¡Solo quedan ${stats.available} números!</span>`;
+        } else {
+          badge.className = 'inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold tracking-wide bg-emerald-500/[0.12] text-emerald-300 border border-emerald-500/30';
+          badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span><span>¡Sorteo activo!</span>`;
+        }
+
+        // Rate & price
+        renderRateIndicators();
+
+        // Available & date
+        document.getElementById('hero-available-text').textContent = `${stats.available} disponible${stats.available === 1 ? '' : 's'}`;
+        document.getElementById('hero-draw-date').textContent = formatDrawDate(c.drawDate);
+        updateCountdown();
+
+        // Progress bar
+        document.getElementById('progress-pct-label').textContent = `${stats.occupied}% ocupado`;
+        document.getElementById('bar-paid').style.width = `${stats.paid}%`;
+        document.getElementById('bar-reserved').style.width = `${stats.reserved}%`;
+        document.getElementById('stat-paid-label').textContent = `Pagados: ${stats.paid}`;
+        document.getElementById('stat-reserved-label').textContent = `Reservados: ${stats.reserved}`;
+        document.getElementById('stat-available-label').textContent = `Disponibles: ${stats.available}`;
+
+        // 4 Quick Specs
+        const specsGrid = document.getElementById('hero-specs-grid');
+        const specIcons = ['hard-drive', 'smartphone', 'camera', 'package-check'];
+        specsGrid.innerHTML = (c.specs || []).slice(0, 4).map((sp, idx) => `
+          <div class="rounded-xl bg-white/[0.04] border border-white/[0.08] p-3 flex items-center gap-2.5 min-w-0">
+            <div class="w-8 h-8 rounded-lg bg-blue-500/[0.12] border border-blue-500/20 flex items-center justify-center shrink-0">
+              <i data-lucide="${specIcons[idx] || 'sparkles'}" class="w-4 h-4 text-blue-400"></i>
+            </div>
+            <div class="min-w-0">
+              <div class="text-[10px] uppercase tracking-wider font-semibold text-slate-400 truncate">${escapeHtml(sp.label)}</div>
+              <div class="text-xs sm:text-sm font-bold text-white truncate">${escapeHtml(sp.value)}</div>
+            </div>
+          </div>
+        `).join('');
+        refreshIcons(specsGrid);
+      }
+
+      function renderBoardFilters() {
+        const stats = getBoardStats();
+        const selCount = selectedNumbers.size;
+        const filters = [
+          { id: 'all', label: 'Todos', count: 100 },
+          { id: 'available', label: 'Disponibles', count: stats.available },
+          { id: 'selected', label: 'Seleccionados', count: selCount },
+          { id: 'reserved', label: 'Reservados', count: stats.reserved },
+          { id: 'paid', label: 'Pagados', count: stats.paid }
+        ];
+
+        const container = document.getElementById('board-filters');
+        container.innerHTML = filters.map((f) => {
+          const active = activeFilter === f.id;
+          const cls = active
+            ? 'bg-blue-600 text-white border-blue-400/50 shadow-md shadow-blue-900/40'
+            : 'bg-white/[0.04] text-slate-300 border-white/10 hover:bg-white/[0.09] hover:text-white';
+          return `
+            <button type="button" data-filter="${f.id}" role="tab" aria-selected="${active}" class="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-full text-xs font-semibold border whitespace-nowrap transition-all ${cls}">
+              <span>${f.label}</span>
+              <span class="px-1.5 py-0.5 rounded-full text-[10px] tabular-nums ${active ? 'bg-white/20 text-white' : 'bg-white/[0.07] text-slate-400'}">${f.count}</span>
+            </button>
+          `;
+        }).join('');
+      }
+
+      function renderInstantSearchCard() {
+        const card = document.getElementById('instant-search-card');
+        const clearBtn = document.getElementById('board-search-clear');
+        const q = searchQuery.trim();
+
+        if (!q) {
+          card.classList.add('hidden');
+          card.innerHTML = '';
+          clearBtn.classList.add('hidden');
+          highlightedNumber = null;
+          return;
+        }
+        clearBtn.classList.remove('hidden');
+
+        // Only digits 0-99
+        const digits = q.replace(/\D/g, '');
+        if (!digits) {
+          card.classList.remove('hidden');
+          card.innerHTML = `
+            <div class="rounded-2xl p-3.5 bg-white/[0.04] border border-white/10 flex items-center gap-2.5 text-xs text-slate-300">
+              <i data-lucide="info" class="w-4 h-4 text-blue-400 shrink-0"></i>
+              <span>Escribe un número válido entre <strong>00</strong> y <strong>99</strong>.</span>
+            </div>
+          `;
+          refreshIcons(card);
+          highlightedNumber = null;
+          return;
+        }
+
+        const n = Number(digits);
+        if (n < 0 || n > 99) {
+          card.classList.remove('hidden');
+          card.innerHTML = `
+            <div class="rounded-2xl p-3.5 bg-rose-500/10 border border-rose-500/30 flex items-center gap-2.5 text-xs text-rose-200">
+              <i data-lucide="alert-circle" class="w-4 h-4 text-rose-400 shrink-0"></i>
+              <span>El número debe estar entre <strong>00</strong> y <strong>99</strong>.</span>
+            </div>
+          `;
+          refreshIcons(card);
+          highlightedNumber = null;
+          return;
+        }
+
+        const numStr = formatTicketNum(n);
+        highlightedNumber = numStr;
+        const ticket = state.tickets[numStr];
+        const isSel = selectedNumbers.has(numStr);
+
+        card.classList.remove('hidden');
+
+        if (!ticket) {
+          card.innerHTML = `
+            <div class="rounded-2xl p-3.5 sm:p-4 bg-blue-500/10 border border-blue-500/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-12 h-12 rounded-xl flex items-center justify-center font-extrabold text-lg tabular-nums shrink-0 ${isSel ? 'bg-amber-400 text-[#090b10]' : 'bg-blue-500/20 text-blue-300 border border-blue-400/35'}">#${numStr}</div>
+                <div class="min-w-0">
+                  <div class="text-sm font-bold text-white flex items-center gap-2 flex-wrap">
+                    <span>${isSel ? 'Ya está en tu selección' : '¡Número disponible!'}</span>
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${isSel ? 'bg-amber-400/20 text-amber-300 border border-amber-400/35' : 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30'}">${isSel ? 'Seleccionado' : 'Libre'}</span>
+                  </div>
+                  <p class="text-xs text-slate-300 mt-0.5">Valor: ${formatUsd(state.config.priceUsd)} (${formatBs(state.config.priceUsd * state.config.rateBs)})</p>
+                </div>
+              </div>
+              <button type="button" data-quick-toggle="${numStr}" class="h-10 px-4 rounded-xl text-xs sm:text-sm font-bold shrink-0 transition-all active:scale-[0.97] ${isSel ? 'bg-rose-500/15 text-rose-200 border border-rose-500/35 hover:bg-rose-500/25' : 'bg-amber-400 text-[#090b10] hover:bg-amber-300 shadow-lg shadow-amber-900/25'}">
+                ${isSel ? 'Quitar número' : 'Elegir #' + numStr}
+              </button>
+            </div>
+          `;
+        } else if (ticket.status === 'paid') {
+          card.innerHTML = `
+            <div class="rounded-2xl p-3.5 sm:p-4 bg-emerald-500/10 border border-emerald-500/30 flex items-center gap-3">
+              <div class="w-12 h-12 rounded-xl bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 flex items-center justify-center font-extrabold text-lg tabular-nums shrink-0">#${numStr}</div>
+              <div class="min-w-0">
+                <div class="text-sm font-bold text-emerald-300 flex items-center gap-2 flex-wrap">
+                  <span>Boleto Pagado</span>
+                  <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                </div>
+                <p class="text-xs text-slate-300 mt-0.5 truncate">Participante: <strong class="text-white">${escapeHtml(abbreviateName(ticket.name))}</strong></p>
+              </div>
+            </div>
+          `;
+        } else {
+          card.innerHTML = `
+            <div class="rounded-2xl p-3.5 sm:p-4 bg-orange-500/10 border border-dashed border-orange-400/50 flex items-center gap-3">
+              <div class="w-12 h-12 rounded-xl bg-orange-500/20 border border-dashed border-orange-400/60 text-orange-300 flex items-center justify-center font-extrabold text-lg tabular-nums shrink-0">#${numStr}</div>
+              <div class="min-w-0">
+                <div class="text-sm font-bold text-orange-300 flex items-center gap-2 flex-wrap">
+                  <span>Boleto Apartado / Pendiente</span>
+                  <i data-lucide="clock" class="w-4 h-4"></i>
+                </div>
+                <p class="text-xs text-slate-300 mt-0.5 truncate">Apartado por: <strong class="text-white">${escapeHtml(abbreviateName(ticket.name))}</strong></p>
+              </div>
+            </div>
+          `;
+        }
+        refreshIcons(card);
+      }
+
+      function renderNumbersGrid() {
+        const grid = document.getElementById('numbers-grid');
+        const empty = document.getElementById('numbers-empty-state');
+        const selCountEl = document.getElementById('board-selected-count');
+        const clearSelBtn = document.getElementById('btn-board-clear-sel');
+
+        selCountEl.textContent = String(selectedNumbers.size);
+        clearSelBtn.classList.toggle('hidden', selectedNumbers.size === 0);
+
+        const cells = [];
+        for (let i = 0; i < 100; i++) {
+          const numStr = formatTicketNum(i);
+          const ticket = state.tickets[numStr];
+          const isSel = selectedNumbers.has(numStr);
+          const status = ticket ? ticket.status : (isSel ? 'selected' : 'available');
+
+          if (activeFilter === 'available' && status !== 'available') continue;
+          if (activeFilter === 'selected' && !isSel) continue;
+          if (activeFilter === 'reserved' && status !== 'reserved') continue;
+          if (activeFilter === 'paid' && status !== 'paid') continue;
+
+          let stateClass = 'ticket-available';
+          let subTag = '';
+          let ariaLabel = `Boleto ${numStr}, disponible`;
+
+          if (status === 'paid') {
+            stateClass = 'ticket-paid';
+            subTag = `<span class="text-[9px] font-semibold opacity-85 uppercase tracking-tight leading-none mt-0.5">Pagado</span>`;
+            ariaLabel = `Boleto ${numStr}, pagado por ${abbreviateName(ticket.name)}`;
+          } else if (status === 'reserved') {
+            stateClass = 'ticket-reserved';
+            subTag = `<span class="text-[9px] font-semibold opacity-85 uppercase tracking-tight leading-none mt-0.5">Apart.</span>`;
+            ariaLabel = `Boleto ${numStr}, apartado por ${abbreviateName(ticket.name)}`;
+          } else if (isSel) {
+            stateClass = 'ticket-selected';
+            subTag = `<span class="text-[9px] font-bold uppercase tracking-tight leading-none mt-0.5">Elegido</span>`;
+            ariaLabel = `Boleto ${numStr}, seleccionado`;
+          }
+
+          const hl = highlightedNumber === numStr ? ' ticket-highlight' : '';
+          cells.push(`
+            <button
+              type="button"
+              data-ticket="${numStr}"
+              aria-label="${escapeHtml(ariaLabel)}"
+              aria-pressed="${isSel}"
+              class="ticket-btn ${stateClass}${hl} h-12 sm:h-14 rounded-xl flex flex-col items-center justify-center leading-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
+            >
+              <span class="text-sm sm:text-base font-extrabold">${numStr}</span>
+              ${subTag}
+            </button>
+          `);
+        }
+
+        grid.innerHTML = cells.join('');
+        empty.classList.toggle('hidden', cells.length > 0);
+        grid.classList.toggle('hidden', cells.length === 0);
+      }
+
+      function renderFloatingBar() {
+        const bar = document.getElementById('floating-selection-bar');
+        const publicView = document.getElementById('public-view');
+        const count = selectedNumbers.size;
+
+        if (count === 0 || adminAuthenticated) {
+          bar.classList.add('hidden');
+          publicView.classList.remove('pb-32', 'sm:pb-28');
+          return;
+        }
+
+        const sorted = Array.from(selectedNumbers).sort();
+        const totalUsd = count * (Number(state.config.priceUsd) || 5);
+        const totalBs = totalUsd * (Number(state.config.rateBs) || FALLBACK_RATE_BS);
+
+        document.getElementById('float-count').textContent = String(count);
+        document.getElementById('float-total-usd').textContent = formatUsd(totalUsd);
+        document.getElementById('float-total-bs').textContent = formatBs(totalBs);
+        document.getElementById('float-chips').innerHTML = sorted.map((num) => `
+          <button type="button" data-remove-chip="${num}" aria-label="Quitar número ${num}" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-amber-400/20 hover:bg-amber-400/35 border border-amber-400/40 text-amber-300 text-xs font-bold tabular-nums shrink-0 transition-colors">
+            <span>#${num}</span>
+            <span class="opacity-80">×</span>
+          </button>
+        `).join('');
+
+        bar.classList.remove('hidden');
+        publicView.classList.add('pb-32', 'sm:pb-28');
+        refreshIcons(bar);
+      }
+
+      function renderPaymentCards() {
+        const c = state.config;
+        const container = document.getElementById('public-payment-cards');
+        const methods = [
+          {
+            title: 'Pago Móvil',
+            subtitle: 'Bolívares a tasa BCV',
+            icon: 'banknote',
+            accent: 'text-emerald-400 bg-emerald-500/[0.12] border-emerald-500/25',
+            value: c.pagoMovil
+          },
+          {
+            title: 'Zelle',
+            subtitle: 'Transferencia en USD',
+            icon: 'credit-card',
+            accent: 'text-blue-400 bg-blue-500/[0.12] border-blue-500/25',
+            value: c.zelle
+          },
+          {
+            title: 'Binance Pay',
+            subtitle: 'USDT sin comisiones',
+            icon: 'wallet',
+            accent: 'text-amber-400 bg-amber-500/[0.12] border-amber-500/25',
+            value: c.binance
+          }
+        ];
+
+        container.innerHTML = methods.map((m, idx) => `
+          <div class="glass-card rounded-2xl p-5 flex flex-col justify-between gap-4">
+            <div class="space-y-3">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl border flex items-center justify-center shrink-0 ${m.accent}">
+                  <i data-lucide="${m.icon}" class="w-5 h-5"></i>
+                </div>
+                <div class="min-w-0">
+                  <div class="text-sm font-bold text-white">${m.title}</div>
+                  <div class="text-[11px] text-slate-400">${m.subtitle}</div>
+                </div>
+              </div>
+              <p class="text-xs text-slate-200 leading-relaxed bg-[#07090e]/60 rounded-xl p-3 border border-white/[0.07] break-words">${escapeHtml(m.value || 'No configurado')}</p>
+            </div>
+            <button type="button" data-copy-method="${idx}" class="w-full inline-flex items-center justify-center gap-2 h-10 rounded-xl text-xs font-semibold text-white bg-white/[0.06] hover:bg-white/[0.12] border border-white/[0.12] transition-colors">
+              <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+              <span>Copiar datos</span>
+            </button>
+          </div>
+        `).join('');
+        refreshIcons(container);
+      }
+
+      /* =====================================================================
+       * TICKET INTERACTION LOGIC
+       * ===================================================================== */
+      function toggleTicket(numStr) {
+        const ticket = state.tickets[numStr];
+        if (ticket) {
+          const statusTxt = ticket.status === 'paid' ? 'Pagado' : 'Reservado / Pendiente';
+          showToast(`#${numStr} está ${statusTxt} (${abbreviateName(ticket.name)})`, ticket.status === 'paid' ? 'success' : 'warning');
+          return;
+        }
+        if (selectedNumbers.has(numStr)) {
+          selectedNumbers.delete(numStr);
+        } else {
+          selectedNumbers.add(numStr);
+        }
+        renderBoardFilters();
+        renderInstantSearchCard();
+        renderNumbersGrid();
+        renderFloatingBar();
+      }
+
+      function pickRandomTickets(qty, scrollToBoard = false) {
+        const pool = [];
+        for (let i = 0; i < 100; i++) {
+          const numStr = formatTicketNum(i);
+          if (!state.tickets[numStr] && !selectedNumbers.has(numStr)) {
+            pool.push(numStr);
+          }
+        }
+        if (pool.length === 0) {
+          showToast('No quedan más números disponibles por seleccionar.', 'warning');
+          return;
+        }
+        const take = Math.min(qty, pool.length);
+        const picked = [];
+        for (let k = 0; k < take; k++) {
+          const idx = Math.floor(Math.random() * pool.length);
+          const chosen = pool.splice(idx, 1)[0];
+          selectedNumbers.add(chosen);
+          picked.push('#' + chosen);
+        }
+        renderBoardFilters();
+        renderInstantSearchCard();
+        renderNumbersGrid();
+        renderFloatingBar();
+        showToast(`Elegido${picked.length > 1 ? 's' : ''} al azar: ${picked.join(', ')}`, 'success');
+
+        if (scrollToBoard) {
+          document.getElementById('tablero').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+
+      function clearSelection() {
+        selectedNumbers.clear();
+        renderBoardFilters();
+        renderInstantSearchCard();
+        renderNumbersGrid();
+        renderFloatingBar();
+      }
+
+      /* =====================================================================
+       * RESERVATION MODAL FLOW
+       * ===================================================================== */
+      function openReserveModal() {
+        if (selectedNumbers.size === 0) {
+          showToast('Selecciona al menos un número primero.', 'warning');
+          return;
+        }
+        const sorted = Array.from(selectedNumbers).sort();
+        const totalUsd = sorted.length * (Number(state.config.priceUsd) || 5);
+        const totalBs = totalUsd * (Number(state.config.rateBs) || FALLBACK_RATE_BS);
+
+        document.getElementById('reserve-form').classList.remove('hidden');
+        document.getElementById('reserve-success').classList.add('hidden');
+        document.getElementById('reserve-summary-count').textContent = `${sorted.length} boleto${sorted.length === 1 ? '' : 's'}`;
+        document.getElementById('reserve-summary-chips').innerHTML = sorted.map((n) => `
+          <span class="px-2.5 py-1 rounded-lg bg-amber-400 text-[#090b10] text-xs font-extrabold tabular-nums">#${n}</span>
+        `).join('');
+        document.getElementById('reserve-total-usd').textContent = formatUsd(totalUsd);
+        document.getElementById('reserve-total-bs').textContent = formatBs(totalBs);
+        updateReservePaymentBox();
+        openModal('modal-reserve');
+      }
+
+      function updateReservePaymentBox() {
+        const method = document.getElementById('res-method').value;
+        const details = getPaymentMethodDetails(method);
+        document.getElementById('res-payment-label').textContent = details.label;
+        document.getElementById('res-payment-details').textContent = details.text;
+      }
+
+      function handleReserveSubmit(e) {
+        e.preventDefault();
+        const name = document.getElementById('res-name').value.trim();
+        const phone = document.getElementById('res-phone').value.trim();
+        const method = document.getElementById('res-method').value;
+        const ref = document.getElementById('res-ref').value.trim();
+
+        if (!name || !phone) {
+          showToast('Completa tu nombre y teléfono para continuar.', 'warning');
+          return;
+        }
+
+        const sorted = Array.from(selectedNumbers).sort();
+        if (sorted.length === 0) {
+          closeModal('modal-reserve');
+          return;
+        }
+
+        // Verify none were occupied meanwhile
+        const conflicts = sorted.filter((n) => Boolean(state.tickets[n]));
+        if (conflicts.length > 0) {
+          conflicts.forEach((n) => selectedNumbers.delete(n));
+          renderAll();
+          showToast(`Estos números ya fueron apartados: ${conflicts.map((x) => '#' + x).join(', ')}`, 'error');
+          return;
+        }
+
+        const nowIso = new Date().toISOString();
+        sorted.forEach((n) => {
+          state.tickets[n] = {
+            status: 'reserved',
+            name,
+            phone,
+            method,
+            ref,
+            createdAt: nowIso
+          };
+        });
+
+        const totalUsd = sorted.length * (Number(state.config.priceUsd) || 5);
+        const totalBs = totalUsd * (Number(state.config.rateBs) || FALLBACK_RATE_BS);
+
+        selectedNumbers.clear();
+        saveState();
+        renderAll();
+        fireConfetti(true);
+
+        // Build WhatsApp message
+        const waLines = [
+          `Hola, quiero reportar mi reserva en *${state.config.title}*`,
+          `• Números: ${sorted.map((x) => '#' + x).join(', ')}`,
+          `• Nombre: ${name}`,
+          `• Teléfono: ${phone}`,
+          `• Total: ${formatUsd(totalUsd)} (${formatBs(totalBs)})`,
+          `• Método: ${method}`,
+          `• Referencia: ${ref || 'Por enviar'}`
+        ];
+        const orgWa = normalizeWaNumber(state.config.organizerWhatsapp) || '584248738098';
+        const waUrl = `https://wa.me/${orgWa}?text=${encodeURIComponent(waLines.join('\n'))}`;
+
+        document.getElementById('reserve-wa-link').setAttribute('href', waUrl);
+        document.getElementById('reserve-success-summary').innerHTML = `
+          <div class="flex justify-between gap-2"><span class="text-slate-400">Números:</span><strong class="text-amber-400 tabular-nums text-right">${sorted.map((x) => '#' + x).join(', ')}</strong></div>
+          <div class="flex justify-between gap-2"><span class="text-slate-400">Participante:</span><strong class="text-white text-right truncate">${escapeHtml(name)}</strong></div>
+          <div class="flex justify-between gap-2"><span class="text-slate-400">Total:</span><strong class="text-white tabular-nums text-right">${formatUsd(totalUsd)} / ${formatBs(totalBs)}</strong></div>
+          <div class="flex justify-between gap-2"><span class="text-slate-400">Método:</span><strong class="text-slate-200 text-right">${escapeHtml(method)}</strong></div>
+          ${ref ? `<div class="flex justify-between gap-2"><span class="text-slate-400">Referencia:</span><strong class="text-slate-200 tabular-nums text-right">${escapeHtml(ref)}</strong></div>` : ''}
+        `;
+
+        document.getElementById('reserve-form').classList.add('hidden');
+        document.getElementById('reserve-success').classList.remove('hidden');
+        document.getElementById('reserve-form').reset();
+        refreshIcons(document.getElementById('reserve-success'));
+      }
+
+      /* =====================================================================
+       * VERIFY MY TICKETS MODAL
+       * ===================================================================== */
+      function renderVerifyResults() {
+        const input = document.getElementById('verify-input').value.trim();
+        const container = document.getElementById('verify-results');
+
+        if (!input) {
+          container.innerHTML = `
+            <div class="py-10 text-center text-xs text-slate-500">
+              Ingresa tu número de boleto (ej. <span class="text-slate-300">07</span>), tu teléfono o tu nombre para consultar el estado.
+            </div>
+          `;
+          return;
+        }
+
+        const qLower = input.toLowerCase();
+        const qDigits = cleanPhoneDigits(input);
+        const matches = [];
+
+        for (let i = 0; i < 100; i++) {
+          const numStr = formatTicketNum(i);
+          const t = state.tickets[numStr];
+          if (!t) continue;
+
+          const exactNumMatch = qDigits && qDigits.length <= 2 && Number(qDigits) === i;
+          const phoneMatch = qDigits && qDigits.length >= 4 && cleanPhoneDigits(t.phone).includes(qDigits);
+          const nameMatch = input.length >= 2 && (t.name || '').toLowerCase().includes(qLower);
+
+          if (exactNumMatch || phoneMatch || nameMatch) {
+            matches.push({ num: numStr, ...t });
+          }
+        }
+
+        if (matches.length === 0) {
+          const isSingleNum = /^\d{1,2}$/.test(input) && Number(input) >= 0 && Number(input) <= 99;
+          if (isSingleNum) {
+            const numStr = formatTicketNum(Number(input));
+            container.innerHTML = `
+              <div class="rounded-2xl p-4 bg-blue-500/10 border border-blue-500/30 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                  <div class="w-11 h-11 rounded-xl bg-blue-500/20 text-blue-300 border border-blue-400/35 font-extrabold text-base flex items-center justify-center tabular-nums">#${numStr}</div>
+                  <div>
+                    <div class="text-sm font-bold text-white">Boleto disponible</div>
+                    <div class="text-xs text-slate-300">Aún no ha sido reservado.</div>
+                  </div>
+                </div>
+                <button type="button" data-verify-pick="${numStr}" class="h-9 px-3.5 rounded-xl text-xs font-bold text-[#090b10] bg-amber-400 hover:bg-amber-300 shrink-0">Elegir</button>
+              </div>
+            `;
+          } else {
+            container.innerHTML = `
+              <div class="py-10 text-center space-y-1.5">
+                <p class="text-sm font-semibold text-slate-300">Sin resultados</p>
+                <p class="text-xs text-slate-500">No encontramos boletos asociados a "${escapeHtml(input)}".</p>
+              </div>
+            `;
+          }
+          return;
+        }
+
+        container.innerHTML = matches.map((m) => {
+          const paid = m.status === 'paid';
+          return `
+            <div class="rounded-2xl p-3.5 border flex items-center justify-between gap-3 ${paid ? 'bg-emerald-500/10 border-emerald-500/30' : 'bg-orange-500/10 border-dashed border-orange-400/50'}">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-11 h-11 rounded-xl flex items-center justify-center font-extrabold text-base tabular-nums shrink-0 ${paid ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/35' : 'bg-orange-500/20 text-orange-300 border border-dashed border-orange-400/50'}">#${m.num}</div>
+                <div class="min-w-0">
+                  <div class="text-sm font-bold text-white truncate">${escapeHtml(abbreviateName(m.name))}</div>
+                  <div class="text-[11px] text-slate-400 truncate">${escapeHtml(m.method || 'Pago')} • ${formatShortDate(m.createdAt)}</div>
+                </div>
+              </div>
+              <span class="px-2.5 py-1 rounded-full text-[11px] font-bold shrink-0 ${paid ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/40' : 'bg-orange-500/20 text-orange-300 border border-orange-400/40'}">
+                ${paid ? 'Pagado' : 'Pendiente'}
+              </span>
+            </div>
+          `;
+        }).join('');
+      }
+
+      /* =====================================================================
+       * ADMIN VIEW & AUTH
+       * ===================================================================== */
+      function enterAdminView() {
+        adminAuthenticated = true;
+        document.getElementById('public-view').classList.add('hidden');
+        document.getElementById('admin-view').classList.remove('hidden');
+        renderFloatingBar();
+        renderAdminView();
+        populateSettingsForm();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        refreshIcons(document.getElementById('admin-view'));
+      }
+
+      function exitAdminView() {
+        adminAuthenticated = false;
+        document.getElementById('admin-view').classList.add('hidden');
+        document.getElementById('public-view').classList.remove('hidden');
+        renderAll();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function renderAdminView() {
+        if (!adminAuthenticated) return;
+        const stats = getBoardStats();
+        const priceUsd = Number(state.config.priceUsd) || 5;
+        const rate = Number(state.config.rateBs) || FALLBACK_RATE_BS;
+
+        // KPIs
+        document.getElementById('kpi-paid-usd').textContent = formatUsd(stats.paid * priceUsd);
+        document.getElementById('kpi-paid-bs').textContent = formatBs(stats.paid * priceUsd * rate);
+        document.getElementById('kpi-reserved-usd').textContent = formatUsd(stats.reserved * priceUsd);
+        document.getElementById('kpi-reserved-bs').textContent = formatBs(stats.reserved * priceUsd * rate);
+        document.getElementById('kpi-paid-count').textContent = `${stats.paid} / 100`;
+        document.getElementById('kpi-reserved-sub').textContent = `${stats.reserved} reservado${stats.reserved === 1 ? '' : 's'}`;
+        document.getElementById('kpi-available-count').textContent = String(stats.available);
+        document.getElementById('kpi-goal-usd').textContent = `Meta: ${formatUsd(100 * priceUsd)}`;
+
+        // Sub-tab buttons
+        document.querySelectorAll('.admin-tab-btn').forEach((btn) => {
+          const active = btn.getAttribute('data-admin-tab') === activeAdminTab;
+          btn.className = active
+            ? 'admin-tab-btn inline-flex items-center gap-2 h-11 px-4 rounded-xl text-sm font-bold whitespace-nowrap transition-all bg-blue-600 text-white border border-blue-400/40 shadow-lg shadow-blue-900/35'
+            : 'admin-tab-btn inline-flex items-center gap-2 h-11 px-4 rounded-xl text-sm font-semibold whitespace-nowrap transition-all bg-white/[0.04] text-slate-300 border border-white/10 hover:bg-white/[0.09] hover:text-white';
+        });
+
+        document.getElementById('admin-panel-tickets').classList.toggle('hidden', activeAdminTab !== 'tickets');
+        document.getElementById('admin-panel-roulette').classList.toggle('hidden', activeAdminTab !== 'roulette');
+        document.getElementById('admin-panel-settings').classList.toggle('hidden', activeAdminTab !== 'settings');
+
+        renderAdminTicketsTable();
+        renderRoulettePanel();
+      }
+
+      function renderAdminTicketsTable() {
+        const tbody = document.getElementById('admin-tickets-tbody');
+        const empty = document.getElementById('admin-tickets-empty');
+        const q = document.getElementById('admin-search-input').value.trim().toLowerCase();
+        const statusFilter = document.getElementById('admin-status-filter').value;
+
+        const rows = [];
+        for (let i = 0; i < 100; i++) {
+          const numStr = formatTicketNum(i);
+          const t = state.tickets[numStr];
+          if (!t) continue;
+
+          if (statusFilter !== 'all' && t.status !== statusFilter) continue;
+
+          if (q) {
+            const hay = `${numStr} ${t.name || ''} ${t.phone || ''} ${t.ref || ''} ${t.method || ''}`.toLowerCase();
+            if (!hay.includes(q)) continue;
+          }
+
+          rows.push({ num: numStr, ...t });
+        }
+
+        if (rows.length === 0) {
+          tbody.innerHTML = '';
+          empty.classList.remove('hidden');
+          return;
+        }
+        empty.classList.add('hidden');
+
+        tbody.innerHTML = rows.map((r) => {
+          const isPaid = r.status === 'paid';
+          const buyerWa = normalizeWaNumber(r.phone);
+          const waMsg = isPaid
+            ? `Hola ${r.name}, confirmamos que tu boleto *#${r.num}* en *${state.config.title}* está *PAGADO* y verificado. ¡Mucha suerte en el sorteo!`
+            : `Hola ${r.name}, te recordamos que tienes apartado el boleto *#${r.num}* en *${state.config.title}*. Por favor envíanos tu comprobante de pago para confirmarlo.`;
+          const waHref = buyerWa ? `https://wa.me/${buyerWa}?text=${encodeURIComponent(waMsg)}` : '#';
+
+          return `
+            <tr class="hover:bg-white/[0.03] transition-colors">
+              <td class="px-4 py-3 font-extrabold tabular-nums">
+                <span class="inline-flex items-center justify-center w-9 h-9 rounded-lg ${isPaid ? 'bg-emerald-500/[0.18] text-emerald-300 border border-emerald-400/35' : 'bg-orange-500/15 text-orange-300 border border-dashed border-orange-400/60'}">${r.num}</span>
+              </td>
+              <td class="px-4 py-3 font-semibold text-white whitespace-nowrap">${escapeHtml(r.name)}</td>
+              <td class="px-4 py-3 text-slate-300 tabular-nums whitespace-nowrap">${escapeHtml(r.phone)}</td>
+              <td class="px-4 py-3 text-slate-300 whitespace-nowrap">
+                <div class="text-xs font-medium text-slate-200">${escapeHtml(r.method || '—')}</div>
+                <div class="text-[11px] text-slate-400 tabular-nums">${r.ref ? 'Ref: ' + escapeHtml(r.ref) : 'Sin ref.'}</div>
+              </td>
+              <td class="px-4 py-3 text-xs text-slate-400 tabular-nums whitespace-nowrap">${formatShortDate(r.createdAt)}</td>
+              <td class="px-4 py-3 whitespace-nowrap">
+                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold ${isPaid ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30' : 'bg-orange-500/15 text-orange-300 border border-orange-500/35'}">
+                  ${isPaid ? 'Pagado' : 'Pendiente'}
+                </span>
+              </td>
+              <td class="px-4 py-3 text-right whitespace-nowrap">
+                <div class="inline-flex items-center justify-end gap-1.5">
+                  <button type="button" data-admin-toggle="${r.num}" class="h-8 px-3 rounded-lg text-xs font-bold transition-colors ${isPaid ? 'bg-orange-500/15 text-orange-300 border border-orange-500/30 hover:bg-orange-500/25' : 'bg-emerald-500/[0.18] text-emerald-300 border border-emerald-500/35 hover:bg-emerald-500/[0.28]'}">
+                    ${isPaid ? 'Pendiente' : 'Confirmar'}
+                  </button>
+                  <a href="${waHref}" target="_blank" rel="noopener noreferrer" title="Avisar por WhatsApp" aria-label="Avisar a ${escapeHtml(r.name)} por WhatsApp" class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-emerald-500/[0.12] hover:bg-emerald-500/25 text-emerald-400 border border-emerald-500/30 transition-colors">
+                    <i data-lucide="message-circle" class="w-4 h-4"></i>
+                  </a>
+                  <button type="button" data-admin-release="${r.num}" title="Liberar número" aria-label="Liberar número ${r.num}" class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-rose-500/[0.12] hover:bg-rose-500/25 text-rose-400 border border-rose-500/30 transition-colors">
+                    <i data-lucide="trash-2" class="w-4 h-4"></i>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          `;
+        }).join('');
+        refreshIcons(tbody);
+      }
+
+      /* =====================================================================
+       * ADMIN ROULETTE
+       * ===================================================================== */
+      function getEligibleRouletteTickets() {
+        const includeReserved = document.getElementById('roulette-include-reserved').checked;
+        const pool = [];
+        for (let i = 0; i < 100; i++) {
+          const numStr = formatTicketNum(i);
+          const t = state.tickets[numStr];
+          if (!t) continue;
+          if (t.status === 'paid' || (includeReserved && t.status === 'reserved')) {
+            pool.push({ num: numStr, ...t });
+          }
+        }
+        return pool;
+      }
+
+      function renderRoulettePanel() {
+        const pool = getEligibleRouletteTickets();
+        document.getElementById('roulette-pool-info').textContent = `Boletos elegibles: ${pool.length}`;
+        document.getElementById('roulette-spin-btn').disabled = isSpinning || pool.length === 0;
+
+        const list = document.getElementById('roulette-history-list');
+        if (rouletteHistory.length === 0) {
+          list.innerHTML = `<div class="py-10 text-center text-xs text-slate-500">Aún no hay ganadores registrados en esta sesión.</div>`;
+        } else {
+          list.innerHTML = rouletteHistory.map((h, idx) => `
+            <div class="rounded-2xl p-3 bg-white/[0.04] border border-white/[0.08] flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3 min-w-0">
+                <span class="w-10 h-10 rounded-xl bg-amber-400/20 border border-amber-400/40 text-amber-300 font-extrabold text-sm flex items-center justify-center tabular-nums shrink-0">#${h.num}</span>
+                <div class="min-w-0">
+                  <div class="text-xs sm:text-sm font-bold text-white truncate">${escapeHtml(h.name)}</div>
+                  <div class="text-[11px] text-slate-400 tabular-nums">${escapeHtml(h.time)} • ${h.status === 'paid' ? 'Pagado' : 'Reservado'}</div>
+                </div>
+              </div>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white/[0.06] text-slate-300 shrink-0">#${rouletteHistory.length - idx}</span>
+            </div>
+          `).join('');
+        }
+      }
+
+      function spinRoulette() {
+        if (isSpinning) return;
+        const pool = getEligibleRouletteTickets();
+        if (pool.length === 0) {
+          showToast('No hay boletos elegibles para sortear.', 'warning');
+          return;
+        }
+
+        isSpinning = true;
+        const btn = document.getElementById('roulette-spin-btn');
+        const display = document.getElementById('roulette-display');
+        const statusTag = document.getElementById('roulette-status-tag');
+        const winnerCard = document.getElementById('roulette-winner-card');
+
+        btn.disabled = true;
+        winnerCard.classList.add('hidden');
+        statusTag.textContent = 'Girando...';
+        statusTag.className = 'mt-2 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-amber-500/25 text-amber-300';
+
+        const winner = pool[Math.floor(Math.random() * pool.length)];
+        const totalSteps = 28;
+        let step = 0;
+
+        function tick() {
+          step++;
+          if (step < totalSteps) {
+            const randItem = pool[Math.floor(Math.random() * pool.length)];
+            display.textContent = randItem.num;
+            display.className = 'text-6xl sm:text-7xl font-extrabold text-white tabular-nums tracking-tight scale-105 transition-transform';
+            const progress = step / totalSteps;
+            const delay = 45 + Math.pow(progress, 2.3) * 280;
+            setTimeout(tick, delay);
+          } else {
+            display.textContent = winner.num;
+            display.className = 'text-6xl sm:text-7xl font-extrabold text-amber-400 tabular-nums tracking-tight scale-110 transition-transform';
+            statusTag.textContent = '¡Ganador!';
+            statusTag.className = 'mt-2 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-emerald-500/25 text-emerald-300';
+
+            document.getElementById('winner-badge-num').textContent = `#${winner.num}`;
+            document.getElementById('winner-name').textContent = winner.name;
+            document.getElementById('winner-phone').textContent = winner.phone;
+
+            const waNum = normalizeWaNumber(winner.phone);
+            const waText = `¡Felicidades ${winner.name}! 🎉 Tu boleto *#${winner.num}* resultó *GANADOR* en *${state.config.title}* (${state.config.prizeName}). Escríbenos para coordinar la entrega de tu premio.`;
+            document.getElementById('winner-wa-link').setAttribute('href', waNum ? `https://wa.me/${waNum}?text=${encodeURIComponent(waText)}` : '#');
+
+            winnerCard.classList.remove('hidden');
+            rouletteHistory.unshift({
+              num: winner.num,
+              name: winner.name,
+              status: winner.status,
+              time: new Date().toLocaleTimeString('es-VE', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true })
+            });
+
+            isSpinning = false;
+            fireConfetti(true);
+            renderRoulettePanel();
+            showToast(`¡Ganador seleccionado: #${winner.num} (${winner.name})!`, 'success');
+          }
+        }
+        tick();
+      }
+
+      /* =====================================================================
+       * ADMIN SETTINGS
+       * ===================================================================== */
+      function populateSettingsForm() {
+        const c = state.config;
+        document.getElementById('cfg-title').value = c.title || '';
+        document.getElementById('cfg-prize-name').value = c.prizeName || '';
+        document.getElementById('cfg-price-usd').value = c.priceUsd ?? 5;
+        document.getElementById('cfg-rate-bs').value = c.rateBs ?? FALLBACK_RATE_BS;
+        document.getElementById('cfg-auto-rate').checked = Boolean(c.autoRate);
+        document.getElementById('cfg-draw-date').value = c.drawDate || getDefaultDrawDate();
+        document.getElementById('cfg-whatsapp').value = c.organizerWhatsapp || '';
+        document.getElementById('cfg-pago-movil').value = c.pagoMovil || '';
+        document.getElementById('cfg-zelle').value = c.zelle || '';
+        document.getElementById('cfg-binance').value = c.binance || '';
+        document.getElementById('cfg-admin-pin').value = '';
+        document.getElementById('cfg-note').value = c.note || '';
+
+        document.getElementById('cfg-hero-headline').value = c.heroHeadline || '';
+        document.getElementById('cfg-hero-desc').value = c.heroDescription || '';
+        document.getElementById('cfg-prize-badge').value = c.prizeBadge || '';
+
+        const isDataUri = (c.prizeImage || '').startsWith('data:image/');
+        document.getElementById('cfg-prize-img-url').value = isDataUri ? '' : (c.prizeImage || '');
+        pendingCustomImage = c.prizeImage || DEFAULT_PRIZE_IMAGE;
+        document.getElementById('cfg-img-preview').setAttribute('src', sanitizeImageUrl(pendingCustomImage));
+
+        const specsContainer = document.getElementById('cfg-specs-inputs');
+        specsContainer.innerHTML = (c.specs || []).slice(0, 4).map((sp, i) => `
+          <div class="rounded-xl bg-white/[0.03] border border-white/[0.08] p-3 space-y-2">
+            <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Característica ${i + 1}</div>
+            <input type="text" data-spec-label="${i}" value="${escapeHtml(sp.label)}" placeholder="Etiqueta" class="w-full h-9 px-2.5 rounded-lg bg-[#07090e]/80 border border-white/10 text-xs text-white focus:outline-none focus:border-blue-500" />
+            <input type="text" data-spec-value="${i}" value="${escapeHtml(sp.value)}" placeholder="Valor" class="w-full h-9 px-2.5 rounded-lg bg-[#07090e]/80 border border-white/10 text-xs font-semibold text-amber-300 focus:outline-none focus:border-blue-500" />
+          </div>
+        `).join('');
+      }
+
+      function handleSettingsSave(e) {
+        e.preventDefault();
+        const priceUsd = Number(document.getElementById('cfg-price-usd').value);
+        const rateBs = Number(document.getElementById('cfg-rate-bs').value);
+        const newPin = document.getElementById('cfg-admin-pin').value.trim();
+
+        if (!Number.isFinite(priceUsd) || priceUsd <= 0) {
+          showToast('El precio por boleto debe ser mayor a 0.', 'warning');
+          return;
+        }
+        if (!Number.isFinite(rateBs) || rateBs <= 0) {
+          showToast('La tasa BCV debe ser mayor a 0.', 'warning');
+          return;
+        }
+        if (newPin && (!/^\d{4,10}$/.test(newPin))) {
+          showToast('El nuevo PIN debe tener entre 4 y 10 dígitos numéricos.', 'warning');
+          return;
+        }
+
+        const oldRate = state.config.rateBs;
+        state.config.title = document.getElementById('cfg-title').value.trim() || 'Rifa iPhone 13';
+        state.config.prizeName = document.getElementById('cfg-prize-name').value.trim() || state.config.title;
+        state.config.priceUsd = priceUsd;
+        state.config.rateBs = Number(rateBs.toFixed(2));
+        if (Math.abs(oldRate - state.config.rateBs) > 0.001) {
+          state.config.lastRateSource = 'manual';
+        }
+        state.config.autoRate = document.getElementById('cfg-auto-rate').checked;
+        state.config.drawDate = document.getElementById('cfg-draw-date').value || getDefaultDrawDate();
+        state.config.organizerWhatsapp = cleanPhoneDigits(document.getElementById('cfg-whatsapp').value) || '584248738098';
+        state.config.pagoMovil = document.getElementById('cfg-pago-movil').value.trim();
+        state.config.zelle = document.getElementById('cfg-zelle').value.trim();
+        state.config.binance = document.getElementById('cfg-binance').value.trim();
+        state.config.note = document.getElementById('cfg-note').value.trim();
+        if (newPin) {
+          state.config.adminPin = newPin;
+          document.getElementById('cfg-admin-pin').value = '';
+        }
+
+        state.config.heroHeadline = document.getElementById('cfg-hero-headline').value.trim() || state.config.title;
+        state.config.heroDescription = document.getElementById('cfg-hero-desc').value.trim();
+        state.config.prizeBadge = document.getElementById('cfg-prize-badge').value.trim() || '100% Nuevo';
+
+        const typedUrl = document.getElementById('cfg-prize-img-url').value.trim();
+        if (typedUrl && (typedUrl.startsWith('https://') || typedUrl.startsWith('http://'))) {
+          pendingCustomImage = typedUrl;
+        }
+        state.config.prizeImage = sanitizeImageUrl(pendingCustomImage);
+
+        const specs = [];
+        for (let i = 0; i < 4; i++) {
+          const lbl = document.querySelector(`[data-spec-label="${i}"]`)?.value.trim() || '';
+          const val = document.querySelector(`[data-spec-value="${i}"]`)?.value.trim() || '';
+          specs.push({ label: lbl || `Dato ${i + 1}`, value: val || '—' });
+        }
+        state.config.specs = specs;
+
+        saveState();
+        setupAutoRateTimer();
+        renderAll();
+        showToast('Configuración guardada y aplicada en vivo.', 'success');
+      }
+
+      /* =====================================================================
+       * EXPORTS & IMPORTS (CSV w/ BOM, JSON Backup/Restore)
+       * ===================================================================== */
+      function exportCsv() {
+        const headers = ['Numero', 'Estado', 'Nombre', 'Telefono', 'Metodo de Pago', 'Referencia', 'Monto USD', 'Monto Bs', 'Fecha'];
+        const rows = [headers.map(csvEscape).join(',')];
+        const priceUsd = Number(state.config.priceUsd) || 5;
+        const rate = Number(state.config.rateBs) || FALLBACK_RATE_BS;
+
+        for (let i = 0; i < 100; i++) {
+          const numStr = formatTicketNum(i);
+          const t = state.tickets[numStr];
+          if (!t) continue;
+          const row = [
+            numStr,
+            t.status === 'paid' ? 'Pagado' : 'Reservado',
+            t.name || '',
+            t.phone || '',
+            t.method || '',
+            t.ref || '',
+            priceUsd.toFixed(2),
+            (priceUsd * rate).toFixed(2),
+            t.createdAt ? new Date(t.createdAt).toLocaleString('es-VE') : ''
+          ];
+          rows.push(row.map(csvEscape).join(','));
+        }
+
+        const bom = '\uFEFF';
+        const blob = new Blob([bom + rows.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+        triggerDownload(blob, `boletos-${slugify(state.config.title)}.csv`);
+        showToast('Archivo CSV exportado correctamente.', 'success');
+      }
+
+      function exportJson() {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json;charset=utf-8;' });
+        triggerDownload(blob, `respaldo-${slugify(state.config.title)}-${new Date().toISOString().slice(0, 10)}.json`);
+        showToast('Respaldo JSON descargado.', 'success');
+      }
+
+      function importJsonFile(file) {
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(String(reader.result));
+            if (!parsed || typeof parsed !== 'object' || !parsed.config || !parsed.tickets) {
+              throw new Error('Estructura inválida');
+            }
+            const defaults = createDefaultState();
+            state = {
+              config: Object.assign({}, defaults.config, parsed.config),
+              tickets: {}
+            };
+            Object.keys(parsed.tickets).forEach((k) => {
+              const n = Number(k);
+              const t = parsed.tickets[k];
+              if (Number.isInteger(n) && n >= 0 && n <= 99 && t && (t.status === 'paid' || t.status === 'reserved')) {
+                state.tickets[formatTicketNum(n)] = t;
+              }
+            });
+            selectedNumbers.clear();
+            saveState();
+            setupAutoRateTimer();
+            populateSettingsForm();
+            renderAll();
+            showToast('Respaldo JSON importado con éxito.', 'success');
+          } catch (_) {
+            showToast('El archivo JSON no tiene un formato válido de respaldo.', 'error');
+          }
+        };
+        reader.readAsText(file);
+      }
+
+      function triggerDownload(blob, filename) {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+
+      function slugify(str) {
+        return String(str || 'rifa')
+          .toLowerCase()
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .replace(/[^a-z0-9]+/g, '-')
+          .replace(/^-|-$/g, '') || 'rifa';
+      }
+
+      /* =====================================================================
+       * MASTER RENDER
+       * ===================================================================== */
+      function renderAll() {
+        renderHero();
+        renderBoardFilters();
+        renderInstantSearchCard();
+        renderNumbersGrid();
+        renderFloatingBar();
+        renderPaymentCards();
+        if (adminAuthenticated) {
+          renderAdminView();
+        }
+      }
+
+      /* =====================================================================
+       * EVENT BINDINGS
+       * ===================================================================== */
+      function bindEvents() {
+        // Header Navigation
+        document.getElementById('brand-home').addEventListener('click', (e) => {
+          if (adminAuthenticated) {
+            e.preventDefault();
+            exitAdminView();
+          }
+        });
+
+        document.getElementById('nav-tickets-btn').addEventListener('click', () => {
+          if (adminAuthenticated) exitAdminView();
+          setTimeout(() => {
+            document.getElementById('tablero').scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }, 40);
+        });
+
+        document.getElementById('nav-verify-btn').addEventListener('click', () => {
+          document.getElementById('verify-input').value = '';
+          renderVerifyResults();
+          openModal('modal-verify');
+          setTimeout(() => document.getElementById('verify-input').focus(), 100);
+        });
+
+        document.getElementById('nav-admin-btn').addEventListener('click', () => {
+          if (adminAuthenticated) {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            return;
+          }
+          document.getElementById('admin-pin-input').value = '';
+          document.getElementById('admin-login-error').classList.add('hidden');
+          openModal('modal-admin-login');
+          setTimeout(() => document.getElementById('admin-pin-input').focus(), 120);
+        });
+
+        // Hero buttons
+        document.getElementById('hero-refresh-rate-btn').addEventListener('click', () => fetchBcvRate(true));
+        document.getElementById('hero-pick-btn').addEventListener('click', () => {
+          document.getElementById('tablero').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+        document.getElementById('hero-random-btn').addEventListener('click', () => pickRandomTickets(1, true));
+
+        // Board search (auto-switches filter to 'all' for instant feedback)
+        const boardSearch = document.getElementById('board-search-input');
+        boardSearch.addEventListener('input', () => {
+          searchQuery = boardSearch.value;
+          if (searchQuery.trim() && activeFilter !== 'all') {
+            activeFilter = 'all';
+            renderBoardFilters();
+          }
+          renderInstantSearchCard();
+          renderNumbersGrid();
+        });
+
+        document.getElementById('board-search-clear').addEventListener('click', () => {
+          boardSearch.value = '';
+          searchQuery = '';
+          highlightedNumber = null;
+          renderInstantSearchCard();
+          renderNumbersGrid();
+          boardSearch.focus();
+        });
+
+        // Instant search card quick toggle
+        document.getElementById('instant-search-card').addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-quick-toggle]');
+          if (!btn) return;
+          toggleTicket(btn.getAttribute('data-quick-toggle'));
+        });
+
+        // Random & clear buttons
+        document.getElementById('btn-rand-1').addEventListener('click', () => pickRandomTickets(1, false));
+        document.getElementById('btn-rand-3').addEventListener('click', () => pickRandomTickets(3, false));
+        document.getElementById('btn-board-clear-sel').addEventListener('click', clearSelection);
+
+        // Filters delegation
+        document.getElementById('board-filters').addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-filter]');
+          if (!btn) return;
+          activeFilter = btn.getAttribute('data-filter');
+          renderBoardFilters();
+          renderNumbersGrid();
+        });
+
+        // Grid delegation
+        document.getElementById('numbers-grid').addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-ticket]');
+          if (!btn) return;
+          toggleTicket(btn.getAttribute('data-ticket'));
+        });
+
+        // Floating bar delegation
+        document.getElementById('float-chips').addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-remove-chip]');
+          if (!btn) return;
+          selectedNumbers.delete(btn.getAttribute('data-remove-chip'));
+          renderBoardFilters();
+          renderInstantSearchCard();
+          renderNumbersGrid();
+          renderFloatingBar();
+        });
+        document.getElementById('float-clear-btn').addEventListener('click', clearSelection);
+        document.getElementById('float-reserve-btn').addEventListener('click', openReserveModal);
+
+        // Public payment cards copy
+        document.getElementById('public-payment-cards').addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-copy-method]');
+          if (!btn) return;
+          const idx = Number(btn.getAttribute('data-copy-method'));
+          const map = [
+            { label: 'Pago Móvil copiado', text: state.config.pagoMovil },
+            { label: 'Datos de Zelle copiados', text: state.config.zelle },
+            { label: 'Datos de Binance copiados', text: state.config.binance }
+          ];
+          const item = map[idx];
+          if (item) copyText(item.text, item.label);
+        });
+
+        // Reserve modal
+        document.getElementById('res-method').addEventListener('change', updateReservePaymentBox);
+        document.getElementById('res-copy-payment-btn').addEventListener('click', () => {
+          const method = document.getElementById('res-method').value;
+          const details = getPaymentMethodDetails(method);
+          copyText(details.text, `${method} copiado`);
+        });
+        document.getElementById('reserve-form').addEventListener('submit', handleReserveSubmit);
+
+        // Verify modal
+        document.getElementById('verify-input').addEventListener('input', renderVerifyResults);
+        document.getElementById('verify-results').addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-verify-pick]');
+          if (!btn) return;
+          const num = btn.getAttribute('data-verify-pick');
+          if (!state.tickets[num]) {
+            selectedNumbers.add(num);
+            closeModal('modal-verify');
+            renderBoardFilters();
+            renderNumbersGrid();
+            renderFloatingBar();
+            showToast(`Número #${num} agregado a tu selección.`, 'success');
+            document.getElementById('tablero').scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        });
+
+        // Admin Login
+        document.getElementById('toggle-pin-vis').addEventListener('click', () => {
+          const inp = document.getElementById('admin-pin-input');
+          const icon = document.getElementById('toggle-pin-icon');
+          const isPwd = inp.type === 'password';
+          inp.type = isPwd ? 'text' : 'password';
+          icon.setAttribute('data-lucide', isPwd ? 'eye-off' : 'eye');
+          refreshIcons(document.getElementById('toggle-pin-vis'));
+        });
+
+        document.getElementById('admin-login-form').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const entered = document.getElementById('admin-pin-input').value.trim();
+          const expected = String(state.config.adminPin || DEFAULT_ADMIN_PIN);
+          if (entered === expected) {
+            document.getElementById('admin-login-error').classList.add('hidden');
+            closeModal('modal-admin-login');
+            enterAdminView();
+            showToast('Sesión de administrador iniciada.', 'success');
+          } else {
+            document.getElementById('admin-login-error').classList.remove('hidden');
+            document.getElementById('admin-pin-input').select();
+          }
+        });
+
+        // Admin Toolbar
+        document.getElementById('admin-export-csv-btn').addEventListener('click', exportCsv);
+        document.getElementById('admin-export-json-btn').addEventListener('click', exportJson);
+        document.getElementById('admin-import-json-input').addEventListener('change', (e) => {
+          const file = e.target.files?.[0];
+          if (file) importJsonFile(file);
+          e.target.value = '';
+        });
+        document.getElementById('admin-logout-btn').addEventListener('click', () => {
+          exitAdminView();
+          showToast('Sesión cerrada.', 'info');
+        });
+
+        // Admin Tabs
+        document.querySelectorAll('.admin-tab-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            activeAdminTab = btn.getAttribute('data-admin-tab');
+            renderAdminView();
+          });
+        });
+
+        // Admin Tickets Table
+        document.getElementById('admin-search-input').addEventListener('input', renderAdminTicketsTable);
+        document.getElementById('admin-status-filter').addEventListener('change', renderAdminTicketsTable);
+
+        document.getElementById('admin-tickets-tbody').addEventListener('click', async (e) => {
+          const toggleBtn = e.target.closest('[data-admin-toggle]');
+          if (toggleBtn) {
+            const num = toggleBtn.getAttribute('data-admin-toggle');
+            const t = state.tickets[num];
+            if (!t) return;
+            t.status = t.status === 'paid' ? 'reserved' : 'paid';
+            saveState();
+            renderAll();
+            showToast(`Boleto #${num} marcado como ${t.status === 'paid' ? 'Pagado' : 'Pendiente'}.`, 'success');
+            return;
+          }
+
+          const releaseBtn = e.target.closest('[data-admin-release]');
+          if (releaseBtn) {
+            const num = releaseBtn.getAttribute('data-admin-release');
+            const t = state.tickets[num];
+            if (!t) return;
+            const ok = await showConfirm({
+              title: `¿Liberar número #${num}?`,
+              message: `Se eliminará el registro de ${t.name} y el boleto volverá a estar disponible en el tablero.`,
+              confirmLabel: 'Liberar',
+              tone: 'danger'
+            });
+            if (ok) {
+              delete state.tickets[num];
+              saveState();
+              renderAll();
+              showToast(`Número #${num} liberado.`, 'info');
+            }
+          }
+        });
+
+        document.getElementById('admin-clear-board-btn').addEventListener('click', async () => {
+          const ok = await showConfirm({
+            title: '¿Vaciar todo el tablero?',
+            message: 'Se liberarán todos los boletos pagados y reservados (00 al 99). Esta acción no se puede deshacer sin un respaldo JSON.',
+            confirmLabel: 'Sí, vaciar tablero',
+            tone: 'danger'
+          });
+          if (ok) {
+            state.tickets = {};
+            selectedNumbers.clear();
+            saveState();
+            renderAll();
+            showToast('Tablero vaciado. Los 100 números están disponibles.', 'info');
+          }
+        });
+
+        // Roulette
+        document.getElementById('roulette-include-reserved').addEventListener('change', renderRoulettePanel);
+        document.getElementById('roulette-spin-btn').addEventListener('click', spinRoulette);
+        document.getElementById('roulette-clear-history-btn').addEventListener('click', () => {
+          rouletteHistory = [];
+          renderRoulettePanel();
+        });
+
+        // Settings Form
+        document.getElementById('admin-settings-form').addEventListener('submit', handleSettingsSave);
+        document.getElementById('cfg-refresh-rate-btn').addEventListener('click', async () => {
+          await fetchBcvRate(true);
+          document.getElementById('cfg-rate-bs').value = state.config.rateBs;
+        });
+
+        document.getElementById('cfg-apply-img-url-btn').addEventListener('click', () => {
+          const url = document.getElementById('cfg-prize-img-url').value.trim();
+          if (!url) {
+            showToast('Pega una URL de imagen válida primero.', 'warning');
+            return;
+          }
+          if (!url.startsWith('https://') && !url.startsWith('http://')) {
+            showToast('La URL debe comenzar con https:// o http://', 'warning');
+            return;
+          }
+          pendingCustomImage = url;
+          document.getElementById('cfg-img-preview').setAttribute('src', url);
+          showToast('Vista previa actualizada. Pulsa "Guardar cambios" para publicar.', 'info');
+        });
+
+        document.getElementById('cfg-prize-img-file').addEventListener('change', (e) => {
+          const file = e.target.files?.[0];
+          e.target.value = '';
+          if (!file) return;
+          if (!file.type.startsWith('image/')) {
+            showToast('Selecciona un archivo de imagen válido (JPG, PNG, WebP).', 'warning');
+            return;
+          }
+          if (file.size > MAX_IMAGE_BYTES) {
+            showToast('La imagen supera el límite de 2.5 MB. Elige una más liviana.', 'warning');
+            return;
+          }
+          const reader = new FileReader();
+          reader.onload = () => {
+            pendingCustomImage = String(reader.result);
+            document.getElementById('cfg-prize-img-url').value = '';
+            document.getElementById('cfg-img-preview').setAttribute('src', pendingCustomImage);
+            showToast('Foto cargada. Pulsa "Guardar cambios" para aplicarla.', 'success');
+          };
+          reader.onerror = () => showToast('Error leyendo la imagen seleccionada.', 'error');
+          reader.readAsDataURL(file);
+        });
+
+        document.getElementById('cfg-restore-img-btn').addEventListener('click', () => {
+          pendingCustomImage = DEFAULT_PRIZE_IMAGE;
+          document.getElementById('cfg-prize-img-url').value = '';
+          document.getElementById('cfg-img-preview').setAttribute('src', DEFAULT_PRIZE_IMAGE);
+          showToast('Imagen por defecto restaurada en vista previa.', 'info');
+        });
+
+        document.getElementById('admin-restore-demo-btn').addEventListener('click', async () => {
+          const ok = await showConfirm({
+            title: '¿Restaurar datos de ejemplo?',
+            message: 'Se restablecerán los boletos de demostración, textos, premio e imagen inicial. Tu PIN actual se conservará si lo cambiaste.',
+            confirmLabel: 'Restaurar',
+            tone: 'amber'
+          });
+          if (ok) {
+            const currentPin = state.config.adminPin;
+            state = createDefaultState();
+            state.config.adminPin = currentPin || DEFAULT_ADMIN_PIN;
+            selectedNumbers.clear();
+            saveState();
+            setupAutoRateTimer();
+            populateSettingsForm();
+            renderAll();
+            showToast('Datos de ejemplo restaurados.', 'success');
+          }
+        });
+
+        // Confirm modal buttons
+        document.getElementById('confirm-cancel-btn').addEventListener('click', () => closeConfirm(false));
+        document.getElementById('confirm-ok-btn').addEventListener('click', () => closeConfirm(true));
+
+        // Close buttons & backdrop clicks
+        document.querySelectorAll('[data-close-modal]').forEach((btn) => {
+          btn.addEventListener('click', () => closeModal(btn.getAttribute('data-close-modal')));
+        });
+
+        ['modal-reserve', 'modal-verify', 'modal-admin-login'].forEach((id) => {
+          const el = document.getElementById(id);
+          el.addEventListener('click', (e) => {
+            if (e.target === el) closeModal(id);
+          });
+        });
+
+        document.getElementById('modal-confirm').addEventListener('click', (e) => {
+          if (e.target.id === 'modal-confirm') closeConfirm(false);
+        });
+
+        // Escape key closes active modal
+        document.addEventListener('keydown', (e) => {
+          if (e.key !== 'Escape') return;
+          if (!document.getElementById('modal-confirm').classList.contains('hidden')) {
+            closeConfirm(false);
+            return;
+          }
+          ['modal-reserve', 'modal-verify', 'modal-admin-login'].forEach((id) => {
+            if (!document.getElementById(id).classList.contains('hidden')) {
+              closeModal(id);
+            }
+          });
+        });
+      }
+
+      /* =====================================================================
+       * INIT
+       * ===================================================================== */
+      function init() {
+        renderAll();
+        bindEvents();
+        refreshIcons();
+
+        if (countdownTimer) clearInterval(countdownTimer);
+        countdownTimer = setInterval(updateCountdown, 1000);
+
+        if (state.config.autoRate) {
+          fetchBcvRate(false);
+        }
+        setupAutoRateTimer();
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+</html>
